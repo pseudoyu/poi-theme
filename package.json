@@ -1,6 +1,6 @@
 {
   "name": "poi-theme",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "POI: one token file per theme, written out for terminals, editors, the Rime candidate window, KDE and macOS, wallpapers and the web.",
   "license": "MIT",
   "homepage": "https://poi.pseudoyu.com",

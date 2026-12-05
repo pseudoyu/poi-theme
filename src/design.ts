@@ -1,5 +1,5 @@
 // The design in words: what DESIGN.md, /llms.txt and the MCP resource poi://design say.
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 export const SITE = "https://poi.pseudoyu.com";
 export const REPO = "https://github.com/pseudoyu/poi-theme";
 /** The package's name on npm, and the command every text shows. */

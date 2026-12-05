@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
-import { bundles } from "../scripts/build.ts";
+import { bundles } from "../scripts/bundle.ts";
 import { themeFiles } from "../scripts/gen.ts";
 import { DESIGN, NPX, PKG, VERSION } from "../src/design.ts";
 import { TOOLS } from "../src/mcp/server.ts";
@@ -27,7 +27,7 @@ test("themes/ is what the generators write today", () => {
 });
 
 test("dist/ is the bundle of today's source, and it runs", () => {
-  for (const b of bundles()) assert.ok(read(b.file) === b.text, `${b.file} is stale: run node scripts/build.ts`);
+  for (const b of bundles()) assert.ok(read(b.file) === b.text, `${b.file} is stale: run node scripts/bundle.ts`);
   assert.equal(execFileSync(process.execPath, [path.join(ROOT, pkg.bin["poi-theme"]), "--version"], { encoding: "utf8" }).trim(), VERSION);
   assert.ok(fs.statSync(path.join(ROOT, "dist/cli.mjs")).mode & 0o100, "dist/cli.mjs can be run");
 });
@@ -74,4 +74,10 @@ test("no file in the repository says what the project must not say", () => {
     assert.doesNotMatch(f, BANNED);
     assert.doesNotMatch(read(f), BANNED, f);
   }
+});
+
+test("npm has nothing to build when the package comes from the repository", () => {
+  // with one of these script names, npm installs every development dependency before running a git package
+  for (const name of ["build", "prepare", "prepack", "preinstall", "install", "postinstall"]) assert.equal(pkg.scripts[name], undefined, name);
+  assert.equal(pkg.dependencies, undefined);
 });

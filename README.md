@@ -74,7 +74,7 @@ Claude Code 里也可以 `/plugin marketplace add pseudoyu/poi-theme`，再 `/pl
 pnpm install
 node --test test/         # 全部测试
 node scripts/gen.ts       # 重写 themes/ 和 DESIGN.md
-node scripts/build.ts     # dist/cli.mjs 和 dist/index.mjs
+node scripts/bundle.ts     # dist/cli.mjs 和 dist/index.mjs
 node site/build.ts        # 站点写到 site/dist
 pnpm dev                  # 本地跑站点和 /mcp
 ```

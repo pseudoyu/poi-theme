@@ -60,7 +60,7 @@ command. What the app needs after that (a reload, a settings page) goes in `then
 ```sh
 node scripts/gen.ts                      # rewrites themes/, so the new files show in the diff
 node --test test/                        # every test, the site and the installer included
-node dist/cli.mjs install <id> --home "$(mktemp -d)" --dry-run   # after `node scripts/build.ts`
+node dist/cli.mjs install <id> --home "$(mktemp -d)" --dry-run   # after `node scripts/bundle.ts`
 node site/build.ts && npx wrangler dev   # the port's page at /ports/<id>
 ```
 

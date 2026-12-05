@@ -78,7 +78,7 @@ Needs Node 22.18 or newer (it runs the TypeScript as it is) and pnpm.
 pnpm install
 node --test test/         # every test
 node scripts/gen.ts       # rewrites themes/ and DESIGN.md
-node scripts/build.ts     # dist/cli.mjs and dist/index.mjs
+node scripts/bundle.ts     # dist/cli.mjs and dist/index.mjs
 node site/build.ts        # the site, into site/dist
 pnpm dev                  # the site and /mcp, locally
 ```

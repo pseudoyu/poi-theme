@@ -1,5 +1,7 @@
 // Bundles the command line and the library into dist/, each one file with nothing to install.
 // dist/ is committed: `npx github:pseudoyu/poi-theme` runs it straight from the repository.
+// (No script in package.json is named build, prepare or install: npm would then fetch every development
+// dependency before running a package that comes from a git repository.)
 import { buildSync } from "esbuild";
 import * as fs from "node:fs";
 import * as path from "node:path";

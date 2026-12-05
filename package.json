@@ -27,12 +27,12 @@
   },
   "scripts": {
     "gen": "node scripts/gen.ts",
-    "build": "node scripts/build.ts",
+    "bundle": "node scripts/bundle.ts",
     "parity": "node scripts/parity.ts",
     "test": "node --test test/",
     "site": "node site/build.ts",
     "dev": "wrangler dev",
-    "deploy": "node scripts/build.ts && node site/build.ts && wrangler deploy"
+    "deploy": "node site/build.ts && wrangler deploy"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

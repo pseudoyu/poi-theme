@@ -76,7 +76,7 @@ Node 22.18 以上（TypeScript をそのまま実行します）と pnpm が必�
 pnpm install
 node --test test/         # すべてのテスト
 node scripts/gen.ts       # themes/ と DESIGN.md を書き直す
-node scripts/build.ts     # dist/cli.mjs と dist/index.mjs
+node scripts/bundle.ts     # dist/cli.mjs と dist/index.mjs
 node site/build.ts        # サイトを site/dist に書き出す
 pnpm dev                  # サイトと /mcp をローカルで動かす
 ```

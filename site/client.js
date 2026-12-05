@@ -4,7 +4,6 @@
   var d = document.documentElement, LOOKS = ["classic", "screen", "samaritan"], KEY = "poi-look";
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-  var phone = function () { return matchMedia("(max-width: 720px)").matches; };
   var listeners = [];
 
   function look() { return d.getAttribute("data-look") || "classic"; }
@@ -31,8 +30,8 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target : e.target.parentNode, b;
     if ((b = t.closest(".looks [data-look]"))) {
-      // on a phone only the look in use is shown: a tap moves to the next one
-      if (phone() && b.getAttribute("data-look") === look()) nextLook(); else setLook(b.getAttribute("data-look"));
+      // where the bar is too narrow for three, only the look in use is shown: a tap moves to the next one
+      if ($$(".looks [data-look]").every(function (o) { return o === b || !o.offsetParent; })) nextLook(); else setLook(b.getAttribute("data-look"));
       return;
     }
     if ((b = t.closest("[data-copy]"))) {

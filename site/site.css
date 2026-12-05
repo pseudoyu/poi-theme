@@ -29,9 +29,11 @@ html { scroll-padding-top: 12px; }
 
 /* status line: the look in use is marked from <html>, so it is right before any script runs */
 .bar { position: relative; }
-.bar .navs, .bar .langs { display: inline-flex; align-items: center; }
-.bar .langs .nav { padding: 0 7px; }
-.bar .langs .nav.on { color: var(--bar-text); font-weight: 600; }
+.bar .navs { display: inline-flex; align-items: center; }
+/* the language switch: boxed like the looks beside it. The language in use is lit, not filled: the accent stays with the look */
+.bar .langs { display: inline-flex; }
+.bar .langs .nav { height: 20px; padding: 0 7px; margin-left: -1px; border: 1px solid var(--bar-line); font: 500 12px/1 var(--font-body); }
+.bar .langs .nav.on { color: var(--bar-text); font-weight: 600; background: var(--bar-line); }
 html[data-look="classic"] .looks [data-look="classic"], html[data-look="screen"] .looks [data-look="screen"], html[data-look="samaritan"] .looks [data-look="samaritan"] { background: var(--color-sel); color: var(--color-on-sel); border-color: var(--color-sel); font-weight: 600; }
 .bar .menu { display: none; position: relative; }
 .bar .menu summary { list-style: none; cursor: pointer; }
@@ -208,8 +210,6 @@ select.field { background-image: linear-gradient(45deg, transparent 50%, current
 /* between a phone and a desk: one column */
 @media (max-width: 1360px) { .bar .wide { display: none; } }
 @media (max-width: 1100px) {
-  .bar .navs, .bar .langs, .bar .gh { display: none; }
-  .bar .menu { display: block; }
   .win { margin: 20px 16px 28px; }
   .sect { padding: 32px 24px; }
   .hero { padding: 36px 24px; }
@@ -218,8 +218,17 @@ select.field { background-image: linear-gradient(45deg, transparent 50%, current
   .wall .form { max-width: 420px; }
 }
 
+/* a tablet or a narrow window: the links stay out, and the looks fold to the one in use (a tap moves to the next) */
+@media (max-width: 920px) {
+  .bar .navs .nav { padding: 0 6px; }
+  .bar .looks > * { display: none; margin-left: 0; }
+  html[data-look="classic"] .looks [data-look="classic"], html[data-look="screen"] .looks [data-look="screen"], html[data-look="samaritan"] .looks [data-look="samaritan"] { display: inline-flex; }
+}
+
 /* a phone: the window fills the screen, controls are 44px to the thumb, tables become lists */
 @media (max-width: 720px) {
+  .bar .navs, .bar .langs { display: none; }
+  .bar .menu { display: block; }
   .win { margin: 0; max-width: none; border: 0; box-shadow: none; }
   .bar { height: 44px; padding: 0 0 0 12px; }
   .bar .brand { height: 44px; }

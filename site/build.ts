@@ -18,6 +18,8 @@ import { TOOLS, wallpaperSvg } from "../src/mcp/server.ts";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.dirname(HERE);
 const HTML_LANG: Record<Lang, string> = { zh: "zh-Hans", en: "en", ja: "ja" };
 const LANG_NAME: Record<Lang, string> = { zh: "中文", en: "English", ja: "日本語" };
+/** The same, as short as the switch in the bar can take. */
+const LANG_SHORT: Record<Lang, string> = { ...LANG_NAME, en: "EN" };
 /** The script in every page's head: picks the look before the first paint. Its hash goes in the CSP. */
 export const LOOK_JS = `(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("poi-look")}catch(e){}if(l!=="classic"&&l!=="screen"&&l!=="samaritan")l=matchMedia("(prefers-color-scheme: dark)").matches?"screen":"classic";d.setAttribute("data-look",l);d.setAttribute("data-appearance",l==="classic"?"light":"dark");if(l==="samaritan")d.setAttribute("data-theme","samaritan")})()`;
 
@@ -61,14 +63,14 @@ function hl(src: string): string {
 function bar(lang: Lang, p: string, active: string): string {
   const home = href(lang, "/");
   const nav: [string, string, string][] = [["palette", "navPalette", home + "#palette"], ["ports", "navPorts", home + "#ports"], ["input", "navInput", home + "#input"], ["wallpaper", "navWallpaper", home + "#wallpaper"], ["agents", "navAgents", href(lang, "/agents")]];
-  const navs = nav.map(([id, k, h]) => `<a class="nav${id === active ? " on" : ""}" href="${h}">${T(k, lang)}</a>`).join("");
-  const langs = SWITCH.map((l) => `<a class="nav${l === lang ? " on" : ""}" href="${href(l, p)}" hreflang="${HTML_LANG[l]}" lang="${HTML_LANG[l]}"${l === lang ? ' aria-current="true"' : ""}>${LANG_NAME[l]}</a>`).join("");
+  const navs = nav.map(([id, k, h]) => `<a class="nav${id === active ? " on" : ""}" href="${h}">${T(k, lang)}</a>`).join("") + `<a class="nav" href="${REPO}">GitHub</a>`;
+  const langs = (names: Record<Lang, string>) => SWITCH.map((l) => `<a class="nav${l === lang ? " on" : ""}" href="${href(l, p)}" hreflang="${HTML_LANG[l]}" lang="${HTML_LANG[l]}"${l === lang ? ' aria-current="true"' : ""}${names[l] === LANG_NAME[l] ? "" : ` title="${LANG_NAME[l]}"`}>${names[l]}</a>`).join("");
   const looks = ([["classic", "lookClassic"], ["screen", "lookScreen"], ["samaritan", "lookSamaritan"]] as const).map(([l, k]) => `<button type="button" data-look="${l}">${T(k, lang)}</button>`).join("");
   return `<header class="bar"><a class="brand" href="${home}"><i></i>POI</a><nav class="navs" aria-label="${T("menu", lang)}">${navs}</nav><span class="grow"></span>` +
     `<span class="cell wide"><b>${THEMES.length}</b> ${T("themes", lang)}</span><span class="cell wide"><b>${PORTS.length}</b> ${T("ports", lang)}</span>` +
     `<span class="looks" role="group" aria-label="${T("lookLabel", lang)}">${looks}</span>` +
-    `<nav class="langs" aria-label="${T("langLabel", lang)}">${langs}</nav><a class="nav gh" href="${REPO}">GitHub</a>` +
-    `<details class="menu"><summary class="nav">${T("menu", lang)}</summary><div class="menu-items">${navs}${langs}<a class="nav" href="${REPO}">GitHub</a></div></details></header>`;
+    `<nav class="langs" aria-label="${T("langLabel", lang)}">${langs(LANG_SHORT)}</nav>` +
+    `<details class="menu"><summary class="nav">${T("menu", lang)}</summary><div class="menu-items">${navs}${langs(LANG_NAME)}</div></details></header>`;
 }
 
 interface Page { lang: Lang; path: string; title: string; desc: string; active: string; meta: string; metaRight: string; body: string; status: string; noindex?: boolean }

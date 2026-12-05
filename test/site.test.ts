@@ -81,6 +81,23 @@ test("the site opens in English, with Chinese and Japanese one click away", () =
   assert.ok(read("sitemap.txt").split("\n").includes(`${SITE}/zh/ports/ghostty`));
 });
 
+test("the bar lays its links out flat with a short language switch, and only a phone folds them into the menu", () => {
+  for (const f of pages) {
+    const html = read(f), navs = /<nav class="navs"[^>]*>([\s\S]*?)<\/nav>/.exec(html)![1], langs = /<nav class="langs"[^>]*>([\s\S]*?)<\/nav>/.exec(html)![1];
+    assert.equal(navs.match(/<a /g)!.length, 6, f);
+    assert.ok(navs.endsWith(`<a class="nav" href="${REPO}">GitHub</a>`), f);
+    assert.deepEqual([...langs.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]), ["EN", "中文", "日本語"], f);
+    assert.match(langs, / title="English">EN</, f);
+    // the menu a phone gets has the same links, with the languages by their full names
+    const menu = /<div class="menu-items">([\s\S]*?)<\/div>/.exec(html)![1];
+    assert.ok(menu.startsWith(navs) && menu.includes(">English</a>") && menu.match(/<a /g)!.length === 9, f);
+  }
+  const css = fs.readFileSync(fileURLToPath(new URL("../site/site.css", import.meta.url)), "utf8");
+  const folds = [...css.matchAll(/@media \(max-width: (\d+)px\) \{((?:[^{}]|\{[^{}]*\})*)\}/g)].filter((m) => /\.bar \.navs[^{]*\{ display: none; \}/.test(m[2])).map((m) => +m[1]);
+  assert.deepEqual(folds, [720]);
+  assert.doesNotMatch(read("client.js"), /max-width/);
+});
+
 test("every link and file a page asks for is there", () => {
   for (const f of pages) {
     const html = read(f), ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));

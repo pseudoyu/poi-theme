@@ -98,6 +98,25 @@ test("the bar lays its links out flat with a short language switch, and only a p
   assert.doesNotMatch(read("client.js"), /max-width/);
 });
 
+test("the bar stays at the top while the page scrolls under it", () => {
+  const css = fs.readFileSync(fileURLToPath(new URL("../site/site.css", import.meta.url)), "utf8"), all = css + read("poi.css");
+  const bar = /\n\.bar \{ position: sticky; top: 0; z-index: (\d+); \}/.exec(css);
+  assert.ok(bar, "the bar is sticky");
+  // it is above everything on the page but the skip link; its menu opens inside it, so nothing clips that
+  const layers = [...all.matchAll(/([^{}\n]+)\{[^{}]*z-index: (\d+)/g)].map((m) => [m[1].trim(), +m[2]] as const).filter(([sel]) => sel !== ".bar" && !sel.startsWith(".menu-items"));
+  assert.ok(layers.length >= 2);
+  for (const [sel, z] of layers) assert.ok(sel.startsWith(".skip") ? z > +bar[1] : z < +bar[1], `${sel} at ${z}, the bar at ${bar[1]}`);
+  for (const sel of ["html", "body", ".bar"]) assert.doesNotMatch(all, new RegExp(`(^|\\n|, )${sel.replace(".", "\\.")}( \\{|, )[^{}]*overflow`), `${sel} must not clip or scroll: the bar would stop sticking`);
+  // a heading the bar's links lead to stops under the bar, not behind it: on a desk and on a phone
+  const desk = +/\n\.bar \{ min-height: (\d+)px/.exec(all)![1], phone = +/\n  \.bar \{ height: (\d+)px/.exec(css)![1];
+  const pads = [...css.matchAll(/html \{ scroll-padding-top: (\d+)px; \}/g)].map((m) => +m[1]);
+  assert.equal(pads.length, 2);
+  assert.ok(pads[0] >= desk + 8 && pads[1] >= phone + 8, `${pads} for bars of ${desk} and ${phone}`);
+  // the phone's menu is never taller than what is left of the screen under the bar
+  const menu = /\n\.menu-items \{[^}]*max-height: calc\(100dvh - (\d+)px\); overflow-y: auto;/.exec(css);
+  assert.ok(menu && +menu[1] >= phone, "the menu scrolls inside itself");
+});
+
 test("every link and file a page asks for is there", () => {
   for (const f of pages) {
     const html = read(f), ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));

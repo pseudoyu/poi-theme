@@ -14,7 +14,8 @@ html:lang(ja) { --font-body: "IBM Plex Sans", "Hiragino Sans", "Hiragino Kaku Go
 [data-theme="samaritan"] .only-m, html:not([data-theme="samaritan"]) .only-s { display: none !important; }
 html:not([data-look="screen"]) .only-screen, html:not([data-look="samaritan"]) .only-samaritan, html[data-look="screen"] .only-classic, html[data-look="samaritan"] .only-classic { display: none !important; }
 
-html { scroll-padding-top: 12px; }
+/* the bar stays at the top, so a heading a link leads to stops under it */
+html { scroll-padding-top: 40px; }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 10; }
 .skip:focus { left: 8px; }
 .bad { color: var(--color-danger); font-weight: 600; }
@@ -27,8 +28,9 @@ html { scroll-padding-top: 12px; }
 .cmd code { overflow-x: auto; text-overflow: clip; scrollbar-width: none; }
 .cmd code .c { white-space: pre; }
 
-/* status line: the look in use is marked from <html>, so it is right before any script runs */
-.bar { position: relative; }
+/* status line: it stays at the top while the page scrolls under it, above everything but the skip link.
+   The look in use is marked from <html>, so it is right before any script runs */
+.bar { position: sticky; top: 0; z-index: 6; }
 .bar .navs { display: inline-flex; align-items: center; }
 /* the language switch: boxed like the looks beside it. The language in use is lit, not filled: the accent stays with the look */
 .bar .langs { display: inline-flex; }
@@ -38,7 +40,7 @@ html[data-look="classic"] .looks [data-look="classic"], html[data-look="screen"]
 .bar .menu { display: none; position: relative; }
 .bar .menu summary { list-style: none; cursor: pointer; }
 .bar .menu summary::-webkit-details-marker { display: none; }
-.menu-items { position: absolute; right: 4px; top: 100%; z-index: 5; min-width: 208px; padding: 3px; display: grid; background: var(--color-face); border: 1px solid var(--edge-k); box-shadow: var(--raise), 3px 3px 0 var(--edge-k); }
+.menu-items { position: absolute; right: 4px; top: 100%; z-index: 5; min-width: 208px; max-height: calc(100dvh - 52px); overflow-y: auto; padding: 3px; display: grid; background: var(--color-face); border: 1px solid var(--edge-k); box-shadow: var(--raise), 3px 3px 0 var(--edge-k); }
 .bar .menu-items .nav { height: 44px; padding: 0 12px; color: var(--color-text); }
 .bar .menu-items .nav:hover, .bar .menu-items .nav.on { background: var(--color-sel); color: var(--color-on-sel); }
 /* the page you are on takes the accent; the language you are reading is only set heavier, so one thing is marked */
@@ -227,6 +229,7 @@ select.field { background-image: linear-gradient(45deg, transparent 50%, current
 
 /* a phone: the window fills the screen, controls are 44px to the thumb, tables become lists */
 @media (max-width: 720px) {
+  html { scroll-padding-top: 56px; }
   .bar .navs, .bar .langs { display: none; }
   .bar .menu { display: block; }
   .win { margin: 0; max-width: none; border: 0; box-shadow: none; }

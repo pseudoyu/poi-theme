@@ -66,12 +66,22 @@ test("the skills are the four the site names, each listed for the plugin", () =>
 });
 
 test("skills and READMEs show the package's own command", () => {
-  for (const f of [...SKILLS.map((s) => `skills/${s}/SKILL.md`), "README.md", "README.en.md", "README.ja.md"]) {
+  for (const f of [...SKILLS.map((s) => `skills/${s}/SKILL.md`), "README.md", "README.zh-CN.md", "README.ja.md"]) {
     const text = read(f);
     for (const m of text.matchAll(/^(npx (?!skills |wrangler )\S+)/gm)) assert.equal(m[1], NPX, `${f}: ${m[0]}`);
     for (const m of text.matchAll(/npm install ([\w:@\/-]+)/g)) assert.equal(m[1], PKG, `${f}: ${m[0]}`);
   }
   assert.ok(read("README.md").includes(NPX + " install"));
+});
+
+test("README.md, the one GitHub and npm show, is English; each README switches to the other two", () => {
+  const readmes = [["README.md", "English"], ["README.zh-CN.md", "中文"], ["README.ja.md", "日本語"]];
+  assert.ok(!/\p{Script=Han}/u.test(read("README.md").split("\n").slice(3).join("\n")), "README.md has Chinese or Japanese text");
+  for (const [f, self] of readmes) {
+    const want = readmes.map(([g, name]) => (g === f ? self : `[${name}](${g})`)).join(" · ");
+    assert.equal(read(f).split("\n")[2], want, f);
+  }
+  for (const [f] of readmes) assert.ok(f === "README.md" || pkg.files.includes(f), `package.json files: ${f}`);
 });
 
 test("no file in the repository says what the project must not say", () => {

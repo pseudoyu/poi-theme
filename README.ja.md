@@ -1,6 +1,6 @@
 # POI
 
-[中文](README.md) · [English](README.en.md) · 日本語
+[English](README.md) · [中文](README.zh-CN.md) · 日本語
 
 パソコン全体のためのテーマです。色と形のトークンを 1 セット用意し、27 のツール向けに書き出します。2 つのテーマが同じトークンを使います。
 

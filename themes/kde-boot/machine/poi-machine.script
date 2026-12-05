@@ -1,0 +1,80 @@
+// Machine: boot and shutdown screen for Plymouth.
+// The same mark as the login splash, drawn from pictures made for a 1920-high screen and scaled to this one:
+// frame-0 to frame-6 while starting (filled by the boot progress), down.png and restart.png when stopping.
+W = Window.GetWidth();
+H = Window.GetHeight();
+k = H / 1920;
+Window.SetBackgroundTopColor(0.020, 0.020, 0.020);
+Window.SetBackgroundBottomColor(0.020, 0.020, 0.020);
+
+fun load(name) {
+  i = Image(name);
+  return i.Scale(Math.Int(i.GetWidth() * k), Math.Int(i.GetHeight() * k));
+}
+
+frames[0] = load("frame-0.png");
+frames[1] = load("frame-1.png");
+frames[2] = load("frame-2.png");
+frames[3] = load("frame-3.png");
+frames[4] = load("frame-4.png");
+frames[5] = load("frame-5.png");
+frames[6] = load("frame-6.png");
+
+mark = Sprite();
+fun show(image) {
+  mark.SetImage(image);
+  mark.SetPosition(Math.Int((W - image.GetWidth()) / 2), Math.Int((H - image.GetHeight()) / 2), 1);
+}
+
+mode = Plymouth.GetMode();
+global.lit = 0;
+if (mode == "shutdown")
+  show(load("down.png"));
+else if (mode == "reboot")
+  show(load("restart.png"));
+else if (mode == "boot")
+  show(frames[0]);
+else
+  show(frames[6]);
+
+fun progress(duration, done) {
+  if (mode != "boot")
+    return;
+  n = Math.Int(done * 6);
+  if (n > 6)
+    n = 6;
+  if (n > global.lit) {
+    global.lit = n;
+    show(frames[n]);
+  }
+}
+Plymouth.SetBootProgressFunction(progress);
+
+// Messages and the password prompt (a disk passphrase, if one is ever set): plain text under the mark.
+fun line(text, row) {
+  image = Image.Text(text, 0.957, 0.957, 0.949);
+  sprite = Sprite(image);
+  sprite.SetPosition(Math.Int((W - image.GetWidth()) / 2), Math.Int(H / 2 + (340 + row * 40) * k), 2);
+  return sprite;
+}
+fun message(text) {
+  global.said = line(text, 0);
+}
+Plymouth.SetMessageFunction(message);
+
+fun password(prompt, bullets) {
+  global.said = line(prompt, 0);
+  stars = "";
+  for (i = 0; i < bullets && i < 32; i++)
+    stars = stars + "*";
+  global.typed = line(stars, 1);
+}
+Plymouth.SetDisplayPasswordFunction(password);
+
+fun normal() {
+  if (global.said)
+    global.said.SetOpacity(0);
+  if (global.typed)
+    global.typed.SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(normal);

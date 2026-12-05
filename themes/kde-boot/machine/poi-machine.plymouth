@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Machine
+Description=Machine: the login splash's mark while starting, with a band of text when stopping
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/poi-machine
+ScriptFile=/usr/share/plymouth/themes/poi-machine/poi-machine.script

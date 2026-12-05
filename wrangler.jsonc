@@ -1,0 +1,15 @@
+{
+  // poi.pseudoyu.com: static pages from site/dist, and one Worker for /mcp, /wallpaper.svg and /preview/*.svg.
+  // Deploy with `pnpm run deploy`; the account comes from the wrangler login (or CLOUDFLARE_ACCOUNT_ID).
+  "name": "poi-theme",
+  "main": "site/worker.ts",
+  "compatibility_date": "2026-09-01",
+  "routes": [{ "pattern": "poi.pseudoyu.com", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": {
+    "directory": "site/dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

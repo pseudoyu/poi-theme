@@ -1,0 +1,9 @@
+# POI Machine on macOS: what a switcher script applies.
+# accent: 0 red, 1 orange, 2 yellow, 3 green, 4 blue, 5 purple, 6 pink, -1 graphite
+accent=2
+highlight="1.000000 0.937255 0.690196 Yellow"
+wallpaper="$HOME/.local/share/wallpapers/poi-machine.png"
+# Dark appearance for the whole Mac: menu bar, Dock, system windows and the apps that follow it.
+dark=true
+# A square 2px line in the accent around the window in front (JankyBorders). Empty: none.
+border=f2e02a

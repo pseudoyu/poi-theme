@@ -1,0 +1,30 @@
+# POI Machine on KDE Plasma: what a switcher script applies.
+colorscheme=PoiMachine
+# The global theme (only the setting; nothing of a package is applied): the splash package below, which
+# names the wallpaper for screens Plasma adds later. Lock and logout screens stay KDE's.
+lookandfeel=poi.machine.splash
+# The Qt widget style: square raised buttons, scroll bars with arrows, sunken fields.
+widgetstyle=Windows
+desktoptheme=poi-machine
+icons=poi-machine
+cursor=Breeze_Light
+wallpaper="$HOME/.local/share/wallpapers/poi-machine.png"
+wallpaper_size=1920x1080
+splash=poi.machine.splash
+fcitx=poi-machine
+# Panels: the name of a layout the switcher knows; empty leaves them as they are.
+layout=
+panel_floating=false
+# Window frame: KWin's decoration plugin and theme; the title bar buttons left and right of the title.
+decoration_library=org.kde.kwin.aurorae
+decoration_theme=__aurorae__svg__poi-machine
+buttons_left=""
+buttons_right="IAX"
+# Launchers that name their icon by path, so no icon theme reaches them: "<app>=<icon>" pairs, each written
+# into the Icon= line of ~/.local/share/applications/<app>.desktop.
+app_icons=""
+# Fonts in Qt's form; empty means KDE's default (Noto Sans / Hack).
+font_ui="IBM Plex Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+font_small="IBM Plex Mono,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+font_title="IBM Plex Sans,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1"
+font_fixed="IBM Plex Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"

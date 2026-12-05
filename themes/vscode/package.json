@@ -1,0 +1,28 @@
+{
+  "name": "poi-theme",
+  "displayName": "POI",
+  "version": "0.1.0",
+  "publisher": "poi-theme",
+  "description": "POI Machine: Black screens, beige windows and a navy terminal. Yellow marks the one thing in focus; red is only for a threat. POI Samaritan: Near-black with a green-grey cast, off-white text, flat one-pixel lines. Red is the one accent.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "POI Machine",
+        "uiTheme": "vs-dark",
+        "path": "./themes/poi-machine-color-theme.json"
+      },
+      {
+        "label": "POI Samaritan",
+        "uiTheme": "vs-dark",
+        "path": "./themes/poi-samaritan-color-theme.json"
+      }
+    ]
+  }
+}

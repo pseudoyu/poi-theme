@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "pseudoyu"
+            }
+        ],
+        "Category": "",
+        "Description": "Machine: square frames drawn as raised panels, corner brackets on popups; everything else is Breeze",
+        "EnabledByDefault": true,
+        "Id": "poi-machine",
+        "License": "GPL-3.0+",
+        "Name": "Machine",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API": "5.0"
+}

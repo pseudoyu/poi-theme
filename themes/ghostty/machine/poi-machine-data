@@ -1,0 +1,29 @@
+# POI Machine: the data window, a data table, khaki on dark olive. Read it after the theme's own file, so what is set here wins:
+#   ghostty --config-file=<this file> -e <command>
+background = #30301d
+background-opacity = 1
+foreground = #dccb8e
+cursor-color = #dccb8e
+cursor-text = #30301d
+selection-background = #4b4a2d
+selection-foreground = #f6ebc2
+palette = 0=#4b4a2d
+palette = 1=#ff9a80
+palette = 2=#bcd48a
+palette = 3=#f0c24a
+palette = 4=#b8cae0
+palette = 5=#e0b6d3
+palette = 6=#a8d4c4
+palette = 7=#dccb8e
+palette = 8=#a69e72
+palette = 9=#ff9a80
+palette = 10=#bcd48a
+palette = 11=#f0c24a
+palette = 12=#b8cae0
+palette = 13=#e0b6d3
+palette = 14=#a8d4c4
+palette = 15=#f6ebc2
+# No glow here: it would bleed over the light background.
+custom-shader =
+# The window stays after the command ends, so a short command's output can still be read.
+wait-after-command = true

@@ -1,0 +1,26 @@
+# Weasel custom settings: POI Samaritan, the same colours as the Squirrel scheme on macOS.
+# Not yet seen on a real Windows desktop: the key names are the ones in Weasel's own weasel.yaml, and the
+# result has not been looked at. Weasel writes colours as 0xBBGGRR.
+patch:
+  style/color_scheme: poi_samaritan
+  style/color_scheme_dark: poi_samaritan
+  # square, with a one-pixel line round the window
+  style/layout/border_width: 1
+  style/layout/corner_radius: 0
+  style/layout/round_corner: 0
+
+  preset_color_schemes/poi_samaritan:
+    name: Samaritan
+    author: pseudoyu
+    text_color: 0xBEC4BF   # #bfc4be
+    candidate_text_color: 0xEAEEEC   # #eceeea
+    label_color: 0x858B85   # #858b85
+    comment_text_color: 0x858B85   # #858b85
+    back_color: 0x191A17   # #171a19
+    border_color: 0x3E423D   # #3d423e
+    hilited_text_color: 0x2B20E3   # #e3202b
+    hilited_back_color: 0x191A17   # #171a19
+    hilited_candidate_text_color: 0xFFFFFF   # #ffffff
+    hilited_candidate_back_color: 0x2B20E3   # #e3202b
+    hilited_label_color: 0xFFFFFF   # #ffffff
+    hilited_comment_text_color: 0xFFFFFF   # #ffffff

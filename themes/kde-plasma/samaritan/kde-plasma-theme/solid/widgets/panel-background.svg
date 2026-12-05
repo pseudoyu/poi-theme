@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="157" height="90" viewBox="0 0 157 90">
+<defs><style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#eceeea;}.ColorScheme-Background{color:#171a19;}.ColorScheme-Highlight{color:#e3202b;}</style></defs>
+<g id="topleft"><rect x="0" y="0" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="0" y="0" width="6" height="6" fill="#212624"/><rect x="0" y="0" width="6" height="1" fill="#000000"/><rect x="0" y="0" width="1" height="6" fill="#000000"/><rect x="1" y="1" width="5" height="1" fill="#2f3431"/><rect x="1" y="1" width="1" height="5" fill="#2f3431"/></g>
+<g id="top"><rect x="6" y="0" width="32" height="6" fill="#000000" fill-opacity="0"/><rect x="6" y="0" width="32" height="6" fill="#212624"/><rect x="6" y="0" width="32" height="1" fill="#000000"/><rect x="6" y="1" width="32" height="1" fill="#2f3431"/></g>
+<g id="topright"><rect x="38" y="0" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="38" y="0" width="6" height="6" fill="#212624"/><rect x="38" y="0" width="6" height="1" fill="#000000"/><rect x="43" y="0" width="1" height="6" fill="#000000"/><rect x="38" y="1" width="5" height="1" fill="#2f3431"/><rect x="42" y="1" width="1" height="5" fill="#2f3431"/></g>
+<g id="left"><rect x="0" y="6" width="6" height="32" fill="#000000" fill-opacity="0"/><rect x="0" y="6" width="6" height="32" fill="#212624"/><rect x="0" y="6" width="1" height="32" fill="#000000"/><rect x="1" y="6" width="1" height="32" fill="#2f3431"/></g>
+<g id="center"><rect x="6" y="6" width="32" height="32" fill="#000000" fill-opacity="0"/><rect x="6" y="6" width="32" height="32" fill="#212624"/></g>
+<g id="right"><rect x="38" y="6" width="6" height="32" fill="#000000" fill-opacity="0"/><rect x="38" y="6" width="6" height="32" fill="#212624"/><rect x="43" y="6" width="1" height="32" fill="#000000"/><rect x="42" y="6" width="1" height="32" fill="#2f3431"/></g>
+<g id="bottomleft"><rect x="0" y="38" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="0" y="38" width="6" height="6" fill="#212624"/><rect x="0" y="38" width="1" height="6" fill="#000000"/><rect x="0" y="43" width="6" height="1" fill="#000000"/><rect x="1" y="38" width="1" height="5" fill="#2f3431"/><rect x="1" y="42" width="5" height="1" fill="#2f3431"/></g>
+<g id="bottom"><rect x="6" y="38" width="32" height="6" fill="#000000" fill-opacity="0"/><rect x="6" y="38" width="32" height="6" fill="#212624"/><rect x="6" y="43" width="32" height="1" fill="#000000"/><rect x="6" y="42" width="32" height="1" fill="#2f3431"/></g>
+<g id="bottomright"><rect x="38" y="38" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="38" y="38" width="6" height="6" fill="#212624"/><rect x="38" y="43" width="6" height="1" fill="#000000"/><rect x="43" y="38" width="1" height="6" fill="#000000"/><rect x="38" y="42" width="5" height="1" fill="#2f3431"/><rect x="42" y="38" width="1" height="5" fill="#2f3431"/></g>
+<rect id="mask-topleft" x="60" y="0" width="6" height="6" fill="#000000"/>
+<rect id="mask-top" x="66" y="0" width="32" height="6" fill="#000000"/>
+<rect id="mask-topright" x="98" y="0" width="6" height="6" fill="#000000"/>
+<rect id="mask-left" x="60" y="6" width="6" height="32" fill="#000000"/>
+<rect id="mask-center" x="66" y="6" width="32" height="32" fill="#000000"/>
+<rect id="mask-right" x="98" y="6" width="6" height="32" fill="#000000"/>
+<rect id="mask-bottomleft" x="60" y="38" width="6" height="6" fill="#000000"/>
+<rect id="mask-bottom" x="66" y="38" width="32" height="6" fill="#000000"/>
+<rect id="mask-bottomright" x="98" y="38" width="6" height="6" fill="#000000"/>
+<rect id="hint-top-margin" x="20" y="50" width="4" height="4" fill="#ff00ff"/>
+<rect id="thick-hint-top-margin" x="60" y="50" width="4" height="8" fill="#800080"/>
+<rect id="hint-bottom-margin" x="26" y="50" width="4" height="4" fill="#ff00ff"/>
+<rect id="thick-hint-bottom-margin" x="66" y="50" width="4" height="8" fill="#800080"/>
+<rect id="hint-left-margin" x="32" y="50" width="4" height="4" fill="#ff00ff"/>
+<rect id="thick-hint-left-margin" x="72" y="50" width="8" height="4" fill="#800080"/>
+<rect id="hint-right-margin" x="38" y="50" width="4" height="4" fill="#ff00ff"/>
+<rect id="thick-hint-right-margin" x="78" y="50" width="8" height="4" fill="#800080"/>
+<rect id="thick-center" x="110" y="50" width="32" height="32" fill="#212624"/>
+<rect id="hint-tile-center" x="0" y="50" width="5" height="5" fill="#ff6600"/>
+</svg>

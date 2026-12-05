@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Wallpaper/Images",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "pseudoyu"
+            }
+        ],
+        "Id": "poi-samaritan",
+        "License": "GPL-3.0+",
+        "Name": "Samaritan"
+    }
+}

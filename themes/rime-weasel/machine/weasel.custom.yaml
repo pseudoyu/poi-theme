@@ -1,0 +1,26 @@
+# Weasel custom settings: POI Machine, the same colours as the Squirrel scheme on macOS.
+# Not yet seen on a real Windows desktop: the key names are the ones in Weasel's own weasel.yaml, and the
+# result has not been looked at. Weasel writes colours as 0xBBGGRR.
+patch:
+  style/color_scheme: poi_machine
+  style/color_scheme_dark: poi_machine
+  # square, with a one-pixel line round the window
+  style/layout/border_width: 1
+  style/layout/corner_radius: 0
+  style/layout/round_corner: 0
+
+  preset_color_schemes/poi_machine:
+    name: Machine
+    author: pseudoyu
+    text_color: 0xC6C9C9   # #c9c9c6
+    candidate_text_color: 0xF2F4F4   # #f4f4f2
+    label_color: 0x888B8B   # #8b8b88
+    comment_text_color: 0x888B8B   # #8b8b88
+    back_color: 0x101010   # #101010
+    border_color: 0x3A3C3C   # #3c3c3a
+    hilited_text_color: 0x2AE0F2   # #f2e02a
+    hilited_back_color: 0x101010   # #101010
+    hilited_candidate_text_color: 0x0A0A0A   # #0a0a0a
+    hilited_candidate_back_color: 0x2AE0F2   # #f2e02a
+    hilited_label_color: 0x0A0A0A   # #0a0a0a
+    hilited_comment_text_color: 0x0A0A0A   # #0a0a0a

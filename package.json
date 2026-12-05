@@ -1,0 +1,45 @@
+{
+  "name": "poi-theme",
+  "version": "0.1.0",
+  "description": "POI: one token file per theme, written out for terminals, editors, the Rime candidate window, KDE and macOS, wallpapers and the web.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "poi-theme": "dist/cli.mjs"
+  },
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./poi.css": "./themes/css/poi.css",
+    "./tokens.css": "./themes/css/tokens.css",
+    "./tailwind": "./themes/tailwind/poi.css",
+    "./tokens/*": "./tokens/*"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "themes",
+    "skills",
+    "DESIGN.md",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "gen": "node scripts/gen.ts",
+    "build": "node scripts/build.ts",
+    "parity": "node scripts/parity.ts",
+    "test": "node --test test/",
+    "site": "node site/build.ts",
+    "dev": "wrangler dev",
+    "deploy": "node scripts/build.ts && node site/build.ts && wrangler deploy"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.0.0",
+    "@types/node": "^24.0.0",
+    "@fontsource/ibm-plex-sans": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0"
+  }
+}

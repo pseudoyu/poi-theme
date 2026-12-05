@@ -1,0 +1,20 @@
+# POI Machine for atuin. Put it in ~/.config/atuin/themes as poi-machine.toml and name it in
+# atuin's config: [theme] name = "poi-machine"
+[theme]
+name = "poi-machine"
+
+[colors]
+AlertInfo = "#5ec98b"
+AlertWarn = "#e3c04a"
+AlertError = "#ff453a"
+Annotation = "#8d93a8"
+Guidance = "#c9c9c6"
+Important = "#f2e02a"
+Title = "#f4f4f2"
+Muted = "#8d93a8"
+SyntaxCommand = "#f4f4f2"
+SyntaxFlag = "#8fd3d9"
+SyntaxString = "#e3c04a"
+SyntaxVariable = "#c3a9ec"
+SyntaxOperator = "#8b8b88"
+SyntaxComment = "#8d93a8"

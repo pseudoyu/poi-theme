@@ -1,0 +1,20 @@
+# POI Samaritan for atuin. Put it in ~/.config/atuin/themes as poi-samaritan.toml and name it in
+# atuin's config: [theme] name = "poi-samaritan"
+[theme]
+name = "poi-samaritan"
+
+[colors]
+AlertInfo = "#a9c7ab"
+AlertWarn = "#d9bd62"
+AlertError = "#ff4b4f"
+Annotation = "#7b827c"
+Guidance = "#bfc4be"
+Important = "#e3202b"
+Title = "#eceeea"
+Muted = "#6c736d"
+SyntaxCommand = "#eceeea"
+SyntaxFlag = "#a3c6bf"
+SyntaxString = "#d9bd62"
+SyntaxVariable = "#c9a7b5"
+SyntaxOperator = "#858b85"
+SyntaxComment = "#7b827c"

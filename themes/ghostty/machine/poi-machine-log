@@ -1,0 +1,29 @@
+# POI Machine: the log window, a log, dark text on bright green. Read it after the theme's own file, so what is set here wins:
+#   ghostty --config-file=<this file> -e <command>
+background = #46c27a
+background-opacity = 1
+foreground = #06200f
+cursor-color = #06200f
+cursor-text = #46c27a
+selection-background = #2c9a5a
+selection-foreground = #000000
+palette = 0=#2c9a5a
+palette = 1=#5e0808
+palette = 2=#06301a
+palette = 3=#332800
+palette = 4=#082455
+palette = 5=#420c48
+palette = 6=#05322f
+palette = 7=#06200f
+palette = 8=#0f4424
+palette = 9=#5e0808
+palette = 10=#06301a
+palette = 11=#332800
+palette = 12=#082455
+palette = 13=#420c48
+palette = 14=#05322f
+palette = 15=#000000
+# No glow here: it would bleed over the light background.
+custom-shader =
+# The window stays after the command ends, so a short command's output can still be read.
+wait-after-command = true

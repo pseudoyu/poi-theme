@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "pseudoyu"
+            }
+        ],
+        "Description": "Login splash (a box of corner brackets, white while starting, yellow when ready) and the wallpaper for new screens",
+        "Id": "poi.machine.splash",
+        "License": "GPL-3.0+",
+        "Name": "Machine"
+    }
+}

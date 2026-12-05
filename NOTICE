@@ -1,0 +1,28 @@
+POI (Palette of Interest)
+Copyright (c) 2026 pseudoyu. MIT licence, see LICENSE, except where this file says otherwise.
+
+POI is an unofficial homage. Every drawing in it is original. It uses no footage, logos, names or lines
+from any show, and is not affiliated with or endorsed by anyone.
+
+Parts that come from elsewhere
+
+- Line icons (src/ports/icons-line/glyphs.ts, and the icon files written from it under themes/icons/):
+  most paths are from Lucide, https://lucide.dev, ISC License, Copyright (c) Lucide Icons and Contributors.
+  Some of those derive from Feather, MIT License, Copyright (c) 2013-present Cole Bemis. The full texts are
+  at the top of glyphs.ts.
+
+- Telegram (src/ports/telegram/, and themes/telegram/): this folder alone is under the GNU General Public
+  License, version 3. Its base palette comes from Telegram Desktop's night theme,
+  https://github.com/telegramdesktop/tdesktop, which is GPL-3.0 with an OpenSSL exception. See
+  src/ports/telegram/LICENSE-NOTE.md.
+
+- Fonts: the theme names IBM Plex Sans and IBM Plex Mono (Copyright (c) IBM Corp., SIL Open Font License 1.1)
+  and Jost (Copyright (c) The Jost Project Authors, SIL Open Font License 1.1). The package ships no font
+  files. The site serves IBM Plex from the @fontsource packages, unchanged.
+
+- KDE: the Plasma theme, window decoration and splash packages the generators write say "GPL-3.0+" in their
+  own metadata files. Parts the Plasma theme does not draw fall back to
+  Breeze, which is not included.
+
+Names of apps and systems (Ghostty, Zed, Neovim, VS Code, KDE, macOS, Windows Terminal, Telegram, Slack,
+Chrome, Rime and others) belong to their owners and are used only to say what a port is for.

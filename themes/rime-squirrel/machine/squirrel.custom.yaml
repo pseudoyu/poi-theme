@@ -1,0 +1,36 @@
+# Squirrel custom settings: POI Machine, the same colours as the terminal themes.
+# Squirrel writes colours as 0xBBGGRR.
+patch:
+  style/color_scheme: poi_machine
+  style/color_scheme_dark: poi_machine
+
+  preset_color_schemes/poi_machine:
+    name: Machine
+    author: pseudoyu
+    candidate_list_layout: linear
+    candidate_format: "%c %@ "
+    inline_preedit: true
+    # square, with a thin line round the window
+    corner_radius: 0
+    hilited_corner_radius: 0
+    border_height: 2
+    border_width: 2
+    shadow_size: 0
+    font_face: "PingFangSC-Regular,HanaMinB"
+    font_point: 16
+    label_font_face: "IBMPlexMono-Regular"
+    label_font_point: 12
+    comment_font_face: "IBMPlexMono-Regular"
+    comment_font_point: 13
+    back_color: 0x101010   # #101010
+    border_color: 0x3A3C3C   # #3c3c3a
+    text_color: 0xC6C9C9   # #c9c9c6
+    hilited_text_color: 0x2AE0F2   # #f2e02a
+    hilited_back_color: 0x101010   # #101010
+    candidate_text_color: 0xF2F4F4   # #f4f4f2
+    comment_text_color: 0x888B8B   # #8b8b88
+    label_color: 0x888B8B   # #8b8b88
+    hilited_candidate_back_color: 0x2AE0F2   # #f2e02a
+    hilited_candidate_text_color: 0x0A0A0A   # #0a0a0a
+    hilited_candidate_label_color: 0x0A0A0A   # #0a0a0a
+    hilited_comment_text_color: 0x0A0A0A   # #0a0a0a

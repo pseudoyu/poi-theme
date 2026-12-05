@@ -1,0 +1,33 @@
+[Icon Theme]
+Name=Machine
+Comment=Colour icons in the classic way for the panel, the tray, folders and the file manager; the rest is Tango,Flat-Remix-Yellow-Dark.
+Inherits=Tango,Flat-Remix-Yellow-Dark,breeze-dark,hicolor
+Directories=apps/scalable,status/scalable,places/scalable,actions/scalable
+
+[apps/scalable]
+Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Applications
+
+[status/scalable]
+Size=22
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Status
+
+[places/scalable]
+Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[actions/scalable]
+Size=22
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Actions

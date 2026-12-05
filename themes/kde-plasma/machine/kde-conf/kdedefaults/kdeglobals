@@ -1,0 +1,8 @@
+[General]
+ColorScheme=PoiMachine
+
+[Icons]
+Theme=poi-machine
+
+[KDE]
+widgetStyle=Windows

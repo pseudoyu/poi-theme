@@ -1,0 +1,14 @@
+{
+  "name": "poi-theme",
+  "owner": { "name": "pseudoyu" },
+  "metadata": { "description": "Skills for the POI theme: install it, build web pages with it, draw its wallpaper, write a port.", "version": "0.1.0" },
+  "plugins": [
+    {
+      "name": "poi",
+      "description": "The POI theme for agents: install or switch it on this computer, build web pages in its look, draw a wallpaper for a screen, and write a port for a new app.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/poi-theme", "./skills/poi-ui", "./skills/poi-wallpaper", "./skills/poi-port"]
+    }
+  ]
+}

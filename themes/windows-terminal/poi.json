@@ -1,0 +1,50 @@
+{
+  "schemes": [
+    {
+      "name": "POI Machine",
+      "background": "#0c1a3d",
+      "foreground": "#ece4cf",
+      "cursorColor": "#f2e02a",
+      "selectionBackground": "#4d4712",
+      "black": "#141414",
+      "red": "#d63a30",
+      "green": "#4fb07a",
+      "yellow": "#c9ba22",
+      "blue": "#4d8df7",
+      "purple": "#a78bd4",
+      "cyan": "#6cb6bd",
+      "white": "#c9c9c6",
+      "brightBlack": "#8d93a8",
+      "brightRed": "#ff453a",
+      "brightGreen": "#5ec98b",
+      "brightYellow": "#f2e02a",
+      "brightBlue": "#7daeff",
+      "brightPurple": "#c3a9ec",
+      "brightCyan": "#8fd3d9",
+      "brightWhite": "#f4f4f2"
+    },
+    {
+      "name": "POI Samaritan",
+      "background": "#0d0f0e",
+      "foreground": "#dfe2dc",
+      "cursorColor": "#e3202b",
+      "selectionBackground": "#6b1218",
+      "black": "#1b1f1d",
+      "red": "#e3202b",
+      "green": "#86a889",
+      "yellow": "#c4a84f",
+      "blue": "#7896ad",
+      "purple": "#a98795",
+      "cyan": "#7fa39d",
+      "white": "#bfc4be",
+      "brightBlack": "#6c736d",
+      "brightRed": "#ff4b4f",
+      "brightGreen": "#a9c7ab",
+      "brightYellow": "#d9bd62",
+      "brightBlue": "#9cb8cc",
+      "brightPurple": "#c9a7b5",
+      "brightCyan": "#a3c6bf",
+      "brightWhite": "#eceeea"
+    }
+  ]
+}

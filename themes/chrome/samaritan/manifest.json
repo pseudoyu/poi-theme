@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "version": "1.0",
+  "name": "Samaritan",
+  "description": "Chrome colours for the Samaritan terminal and desktop theme.",
+  "theme": {
+    "colors": {
+      "frame": [
+        13,
+        15,
+        14
+      ],
+      "frame_inactive": [
+        23,
+        26,
+        25
+      ],
+      "frame_incognito": [
+        13,
+        15,
+        14
+      ],
+      "toolbar": [
+        23,
+        26,
+        25
+      ],
+      "toolbar_text": [
+        236,
+        238,
+        234
+      ],
+      "toolbar_button_icon": [
+        191,
+        196,
+        190
+      ],
+      "tab_text": [
+        236,
+        238,
+        234
+      ],
+      "tab_background_text": [
+        133,
+        139,
+        133
+      ],
+      "tab_background_text_inactive": [
+        108,
+        115,
+        109
+      ],
+      "bookmark_text": [
+        191,
+        196,
+        190
+      ],
+      "omnibox_background": [
+        13,
+        15,
+        14
+      ],
+      "omnibox_text": [
+        236,
+        238,
+        234
+      ],
+      "ntp_background": [
+        13,
+        15,
+        14
+      ],
+      "ntp_text": [
+        236,
+        238,
+        234
+      ],
+      "ntp_link": [
+        227,
+        32,
+        43
+      ],
+      "button_background": [
+        33,
+        38,
+        36
+      ]
+    },
+    "tints": {
+      "buttons": [
+        -1,
+        -1,
+        -1
+      ]
+    }
+  }
+}

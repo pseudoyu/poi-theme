@@ -1,0 +1,29 @@
+[theme]
+# POI Machine for herdr, the same palette as the terminal theme: Black screens, beige windows and a navy terminal. Yellow marks the one thing in focus; red is only for a threat.
+# "terminal" stays the base, so any token not listed below follows the terminal ANSI palette.
+name = "terminal"
+
+auto_switch = false
+[theme.custom]
+# Surfaces
+panel_bg = "reset"       # tab bar, popups, modals    (the terminal's own background)
+sidebar_bg = "reset"     # sidebar
+active_row_bg = "#1a2955"  # focused space / agent row
+selection_bg = "#4d4712"   # navigate-mode cursor row   (Ghostty selection)
+surface0 = "#14234c"       # unfocused tab chips
+surface1 = "#22335f"       # hover / drag rows
+surface_dim = "#2a3a66"    # separators, scrollbar track
+# Text
+text = "#f4f4f2"           # main text                  (ANSI bright white)
+subtext0 = "#c9c9c6"       # dim labels                 (ANSI white)
+overlay0 = "#8d93a8"       # muted text, unfocused pane borders (ANSI bright black)
+overlay1 = "#a9aec0"       # secondary labels, scrollbar thumb
+# Accents and agent states
+accent = "#f2e02a"         # focused pane border, focused tab, key hints (cursor colour)
+mauve = "#c3a9ec"          # branch names, resize mode  (ANSI bright magenta)
+green = "#5ec98b"          # idle                       (ANSI bright green)
+yellow = "#f2e02a"         # working                    (ANSI bright yellow)
+red = "#ff453a"            # blocked                    (ANSI bright red)
+blue = "#7daeff"           # finished notification      (ANSI bright blue)
+teal = "#8fd3d9"           # done / unseen              (ANSI bright cyan)
+peach = "#e3c04a"          # interrupted / warning

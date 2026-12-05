@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Samaritan
+Description=Samaritan: the login splash's mark while starting, with a band of text when stopping
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/poi-samaritan
+ScriptFile=/usr/share/plymouth/themes/poi-samaritan/poi-samaritan.script

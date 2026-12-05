@@ -1,0 +1,29 @@
+[theme]
+# POI Samaritan for herdr, the same palette as the terminal theme: Near-black with a green-grey cast, off-white text, flat one-pixel lines. Red is the one accent.
+# "terminal" stays the base, so any token not listed below follows the terminal ANSI palette.
+name = "terminal"
+
+auto_switch = false
+[theme.custom]
+# Surfaces
+panel_bg = "#171a19"       # tab bar, popups, modals    (a step above the terminal's #0d0f0e)
+sidebar_bg = "#171a19"     # sidebar
+active_row_bg = "#3a0d10"  # focused space / agent row
+selection_bg = "#6b1218"   # navigate-mode cursor row   (Ghostty selection)
+surface0 = "#212624"       # unfocused tab chips
+surface1 = "#3a0d10"       # hover / drag rows
+surface_dim = "#2a2f2c"    # separators, scrollbar track
+# Text
+text = "#eceeea"           # main text                  (ANSI bright white)
+subtext0 = "#bfc4be"       # dim labels                 (ANSI white)
+overlay0 = "#6c736d"       # muted text, unfocused pane borders (ANSI bright black)
+overlay1 = "#858b85"       # secondary labels, scrollbar thumb
+# Accents and agent states
+accent = "#e3202b"         # focused pane border, focused tab, key hints (cursor colour)
+mauve = "#c9a7b5"          # branch names, resize mode  (ANSI bright magenta)
+green = "#a9c7ab"          # idle                       (ANSI bright green)
+yellow = "#d9bd62"         # working                    (ANSI bright yellow)
+red = "#ff4b4f"            # blocked                    (ANSI bright red)
+blue = "#9cb8cc"           # finished notification      (ANSI bright blue)
+teal = "#a3c6bf"           # done / unseen              (ANSI bright cyan)
+peach = "#d9bd62"          # interrupted / warning

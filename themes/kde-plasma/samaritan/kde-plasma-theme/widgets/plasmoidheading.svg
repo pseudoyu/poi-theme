@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="64" viewBox="0 0 98 64">
+<defs><style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#eceeea;}.ColorScheme-Background{color:#171a19;}.ColorScheme-Highlight{color:#e3202b;}</style></defs>
+<g id="header-topleft"><rect x="0" y="0" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="0" y="0" width="6" height="6" fill="#212624"/><rect x="0" y="0" width="6" height="1" fill="#2f3431"/></g>
+<g id="header-top"><rect x="6" y="0" width="32" height="6" fill="#000000" fill-opacity="0"/><rect x="6" y="0" width="32" height="6" fill="#212624"/><rect x="6" y="0" width="32" height="1" fill="#2f3431"/></g>
+<g id="header-topright"><rect x="38" y="0" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="38" y="0" width="6" height="6" fill="#212624"/><rect x="38" y="0" width="6" height="1" fill="#2f3431"/></g>
+<g id="header-left"><rect x="0" y="6" width="6" height="32" fill="#000000" fill-opacity="0"/><rect x="0" y="6" width="6" height="32" fill="#212624"/></g>
+<g id="header-center"><rect x="6" y="6" width="32" height="32" fill="#000000" fill-opacity="0"/><rect x="6" y="6" width="32" height="32" fill="#212624"/></g>
+<g id="header-right"><rect x="38" y="6" width="6" height="32" fill="#000000" fill-opacity="0"/><rect x="38" y="6" width="6" height="32" fill="#212624"/></g>
+<g id="header-bottomleft"><rect x="0" y="38" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="0" y="38" width="6" height="6" fill="#212624"/><rect x="0" y="43" width="6" height="1" fill="#000000"/></g>
+<g id="header-bottom"><rect x="6" y="38" width="32" height="6" fill="#000000" fill-opacity="0"/><rect x="6" y="38" width="32" height="6" fill="#212624"/><rect x="6" y="43" width="32" height="1" fill="#000000"/></g>
+<g id="header-bottomright"><rect x="38" y="38" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="38" y="38" width="6" height="6" fill="#212624"/><rect x="38" y="43" width="6" height="1" fill="#000000"/></g>
+<g id="footer-topleft"><rect x="54" y="0" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="54" y="0" width="6" height="6" fill="#212624"/><rect x="54" y="0" width="6" height="1" fill="#000000"/><rect x="54" y="1" width="6" height="1" fill="#2f3431"/></g>
+<g id="footer-top"><rect x="60" y="0" width="32" height="6" fill="#000000" fill-opacity="0"/><rect x="60" y="0" width="32" height="6" fill="#212624"/><rect x="60" y="0" width="32" height="1" fill="#000000"/><rect x="60" y="1" width="32" height="1" fill="#2f3431"/></g>
+<g id="footer-topright"><rect x="92" y="0" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="92" y="0" width="6" height="6" fill="#212624"/><rect x="92" y="0" width="6" height="1" fill="#000000"/><rect x="92" y="1" width="6" height="1" fill="#2f3431"/></g>
+<g id="footer-left"><rect x="54" y="6" width="6" height="32" fill="#000000" fill-opacity="0"/><rect x="54" y="6" width="6" height="32" fill="#212624"/></g>
+<g id="footer-center"><rect x="60" y="6" width="32" height="32" fill="#000000" fill-opacity="0"/><rect x="60" y="6" width="32" height="32" fill="#212624"/></g>
+<g id="footer-right"><rect x="92" y="6" width="6" height="32" fill="#000000" fill-opacity="0"/><rect x="92" y="6" width="6" height="32" fill="#212624"/></g>
+<g id="footer-bottomleft"><rect x="54" y="38" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="54" y="38" width="6" height="6" fill="#212624"/></g>
+<g id="footer-bottom"><rect x="60" y="38" width="32" height="6" fill="#000000" fill-opacity="0"/><rect x="60" y="38" width="32" height="6" fill="#212624"/></g>
+<g id="footer-bottomright"><rect x="92" y="38" width="6" height="6" fill="#000000" fill-opacity="0"/><rect x="92" y="38" width="6" height="6" fill="#212624"/></g>
+<rect id="hint-top-margin" x="0" y="54" width="2" height="4" fill="#ff00ff"/>
+<rect id="hint-bottom-margin" x="4" y="54" width="2" height="4" fill="#ff00ff"/>
+<rect id="hint-left-margin" x="8" y="54" width="6" height="2" fill="#ff00ff"/>
+<rect id="hint-right-margin" x="8" y="58" width="6" height="2" fill="#ff00ff"/>
+</svg>

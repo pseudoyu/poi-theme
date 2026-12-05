@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "version": "1.0",
+  "name": "Machine",
+  "description": "Chrome colours for the Machine terminal and desktop theme.",
+  "theme": {
+    "colors": {
+      "frame": [
+        5,
+        5,
+        5
+      ],
+      "frame_inactive": [
+        16,
+        16,
+        16
+      ],
+      "frame_incognito": [
+        5,
+        5,
+        5
+      ],
+      "toolbar": [
+        16,
+        16,
+        16
+      ],
+      "toolbar_text": [
+        244,
+        244,
+        242
+      ],
+      "toolbar_button_icon": [
+        201,
+        201,
+        198
+      ],
+      "tab_text": [
+        244,
+        244,
+        242
+      ],
+      "tab_background_text": [
+        139,
+        139,
+        136
+      ],
+      "tab_background_text_inactive": [
+        110,
+        110,
+        107
+      ],
+      "bookmark_text": [
+        201,
+        201,
+        198
+      ],
+      "omnibox_background": [
+        5,
+        5,
+        5
+      ],
+      "omnibox_text": [
+        244,
+        244,
+        242
+      ],
+      "ntp_background": [
+        5,
+        5,
+        5
+      ],
+      "ntp_text": [
+        244,
+        244,
+        242
+      ],
+      "ntp_link": [
+        242,
+        224,
+        42
+      ],
+      "button_background": [
+        28,
+        28,
+        27
+      ]
+    },
+    "tints": {
+      "buttons": [
+        -1,
+        -1,
+        -1
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Wallpaper/Images",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "pseudoyu"
+            }
+        ],
+        "Id": "poi-machine",
+        "License": "GPL-3.0+",
+        "Name": "Machine"
+    }
+}

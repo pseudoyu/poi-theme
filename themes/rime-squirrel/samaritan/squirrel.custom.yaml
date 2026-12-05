@@ -1,0 +1,36 @@
+# Squirrel custom settings: POI Samaritan, the same colours as the terminal themes.
+# Squirrel writes colours as 0xBBGGRR.
+patch:
+  style/color_scheme: poi_samaritan
+  style/color_scheme_dark: poi_samaritan
+
+  preset_color_schemes/poi_samaritan:
+    name: Samaritan
+    author: pseudoyu
+    candidate_list_layout: linear
+    candidate_format: "%c %@ "
+    inline_preedit: true
+    # square, with a thin line round the window
+    corner_radius: 0
+    hilited_corner_radius: 0
+    border_height: 2
+    border_width: 2
+    shadow_size: 0
+    font_face: "PingFangSC-Regular,HanaMinB"
+    font_point: 16
+    label_font_face: "IBMPlexMono-Regular"
+    label_font_point: 12
+    comment_font_face: "IBMPlexMono-Regular"
+    comment_font_point: 13
+    back_color: 0x191A17   # #171a19
+    border_color: 0x3E423D   # #3d423e
+    text_color: 0xBEC4BF   # #bfc4be
+    hilited_text_color: 0x2B20E3   # #e3202b
+    hilited_back_color: 0x191A17   # #171a19
+    candidate_text_color: 0xEAEEEC   # #eceeea
+    comment_text_color: 0x858B85   # #858b85
+    label_color: 0x858B85   # #858b85
+    hilited_candidate_back_color: 0x2B20E3   # #e3202b
+    hilited_candidate_text_color: 0xFFFFFF   # #ffffff
+    hilited_candidate_label_color: 0xFFFFFF   # #ffffff
+    hilited_comment_text_color: 0xFFFFFF   # #ffffff

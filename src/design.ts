@@ -2,9 +2,8 @@
 export const VERSION = "0.1.0";
 export const SITE = "https://poi.pseudoyu.com";
 export const REPO = "https://github.com/pseudoyu/poi-theme";
-/** What npm is asked for. The package is not on npm yet, so it comes from the repository; once it is
- * published this becomes "poi-theme". Every text that shows a command goes through `say` or uses these. */
-export const PKG = "github:pseudoyu/poi-theme";
+/** The package's name on npm, and the command every text shows. */
+export const PKG = "poi-theme";
 export const NPX = `npx ${PKG}`;
 
 export const DESIGN = `# POI design

@@ -11,7 +11,7 @@ import { build, contrastRows, LOOK_JS } from "../site/build.ts";
 import { S } from "../site/i18n.ts";
 import { allColors, ansi, THEMES } from "../src/core/tokens.ts";
 import { LANGS, PORTS, ROOT_LANG, langPath } from "../src/ports/manifest.ts";
-import { NPX, REPO, SITE } from "../src/design.ts";
+import { NPX, PKG, REPO, SITE } from "../src/design.ts";
 import { BANNED } from "./banned.ts";
 
 const out = fs.mkdtempSync(path.join(os.tmpdir(), "poi-site-"));
@@ -150,14 +150,14 @@ test("only buttons are tabs", () => {
   assert.match(read("index.html"), /<button[^>]* data-tab="fcitx5"/);
 });
 
-test("every command shown runs from where the package is today", () => {
+test("every command shown is the package's own", () => {
   let n = 0;
   for (const f of pages) for (const m of read(f).matchAll(/<span class="c">((?:npx|claude mcp add poi --) [^<]+)<\/span>/g)) {
     n++;
     assert.ok(m[1].startsWith(NPX + " ") || m[1].startsWith("npx skills add ") || m[1].startsWith(`claude mcp add poi -- ${NPX.replace("npx ", "npx -y ")} mcp`), `${f}: ${m[1]}`);
   }
   assert.ok(n > PORTS.length);
-  for (const f of files.filter((x) => x.endsWith(".md") || x === "llms.txt")) assert.doesNotMatch(read(f), /\b(npx|npm install) poi-theme\b/, f);
+  for (const f of files.filter((x) => x.endsWith(".md") || x === "llms.txt")) for (const m of read(f).matchAll(/\b(?:npx(?: -y)?|npm install) (?!skills )([\w:@\/-]+)/g)) assert.equal(m[1], PKG, `${f}: ${m[0]}`);
 });
 
 test("every text is in three languages and is used", () => {

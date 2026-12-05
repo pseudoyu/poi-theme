@@ -15,19 +15,17 @@ The site, with every port's files and steps: <https://poi.pseudoyu.com>
 ## Install
 
 ```sh
-npx github:pseudoyu/poi-theme install            # lists the tools it finds and asks about each
-npx github:pseudoyu/poi-theme install ghostty    # one port
-npx github:pseudoyu/poi-theme apply samaritan    # switch everything installed to the other theme
-npx github:pseudoyu/poi-theme doctor             # compare what was installed with what is on disk
-npx github:pseudoyu/poi-theme uninstall          # take it all out again
+npx poi-theme install            # lists the tools it finds and asks about each
+npx poi-theme install ghostty    # one port
+npx poi-theme apply samaritan    # switch everything installed to the other theme
+npx poi-theme doctor             # compare what was installed with what is on disk
+npx poi-theme uninstall          # take it all out again
 ```
 
 The installer only places files and edits single lines or marked blocks in config files. It runs no system
 command. Before it touches a file you already have it keeps a `.pre-poi` copy beside it, and it records what
 it did in `~/.local/state/poi/installed.json`, so `uninstall` puts things back exactly. `--dry-run` only says
 what would change.
-
-The package is not on npm yet, so the commands run from this repository; after that it is `npx poi-theme`.
 
 ## Ports
 
@@ -40,7 +38,7 @@ The package is not on npm yet, so the commands run from this repository; after t
 | Apps | Chrome, Telegram Desktop, Slack, Alma |
 | Web | CSS variables and components, Tailwind preset |
 
-Every file a port writes is in [`themes/`](themes), to read or copy. `npx github:pseudoyu/poi-theme list`
+Every file a port writes is in [`themes/`](themes), to read or copy. `npx poi-theme list`
 prints the ids.
 
 Each port's page says whether it is in daily use or only generated and format-checked. In 0.1, Windows
@@ -83,8 +81,8 @@ node site/build.ts        # the site, into site/dist
 pnpm dev                  # the site and /mcp, locally
 ```
 
-After changing tokens or a generator, commit `themes/` and `dist/` with it; a test compares them. To write a
-new port, read [`skills/poi-port/SKILL.md`](skills/poi-port/SKILL.md).
+After changing tokens or a generator, commit `themes/` with it; a test compares them. `dist/` stays out of the
+repository and is bundled when the package is published. To write a new port, read [`skills/poi-port/SKILL.md`](skills/poi-port/SKILL.md).
 
 ## Licence and name
 

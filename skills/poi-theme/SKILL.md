@@ -12,14 +12,14 @@ it replaces, and records what it did in `~/.local/state/poi/installed.json`, so 
 ## Commands
 
 ```sh
-npx github:pseudoyu/poi-theme list                      # every port, and which are installed here
-npx github:pseudoyu/poi-theme install --dry-run         # what it would change for the tools it finds
-npx github:pseudoyu/poi-theme install ghostty neovim    # install the named ports
-npx github:pseudoyu/poi-theme install rime              # the Rime front end of this system
-npx github:pseudoyu/poi-theme apply samaritan           # switch everything installed to the other theme
-npx github:pseudoyu/poi-theme doctor                    # compare what was installed with what is on disk
-npx github:pseudoyu/poi-theme uninstall [id ...]        # take ports out; with no id, all of them
-npx github:pseudoyu/poi-theme files <id> -o <folder>    # only write a port's files, for the ports set by hand
+npx poi-theme list                      # every port, and which are installed here
+npx poi-theme install --dry-run         # what it would change for the tools it finds
+npx poi-theme install ghostty neovim    # install the named ports
+npx poi-theme install rime              # the Rime front end of this system
+npx poi-theme apply samaritan           # switch everything installed to the other theme
+npx poi-theme doctor                    # compare what was installed with what is on disk
+npx poi-theme uninstall [id ...]        # take ports out; with no id, all of them
+npx poi-theme files <id> -o <folder>    # only write a port's files, for the ports set by hand
 ```
 
 `--theme machine|samaritan` picks the theme (machine). `--yes` answers every question with yes.

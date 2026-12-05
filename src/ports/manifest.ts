@@ -2,7 +2,6 @@
 // the person, in Chinese, English and Japanese. The site, the installer, the MCP server and the plain-text
 // pages are all written from this one list.
 import type { ThemeKey } from "../core/tokens.ts";
-import { PKG } from "../design.ts";
 
 export type Lang = "zh" | "en" | "ja";
 export const LANGS: Lang[] = ["zh", "en", "ja"];
@@ -11,7 +10,7 @@ export const ROOT_LANG: Lang = "en";
 export const langPath = (lang: Lang): string => (lang === ROOT_LANG ? "" : "/" + lang);
 /** One text in the three languages: Chinese, English, Japanese. */
 export type L = [zh: string, en: string, ja: string];
-export const say = (l: L, lang: Lang): string => l[LANGS.indexOf(lang)].replace(/\b(npx|npm install) poi-theme\b/g, `$1 ${PKG}`);
+export const say = (l: L, lang: Lang): string => l[LANGS.indexOf(lang)];
 
 export type Os = "macos" | "linux" | "windows";
 export type Group = "terminal" | "editors" | "input" | "desktop" | "apps" | "web";

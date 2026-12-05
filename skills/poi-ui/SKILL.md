@@ -11,7 +11,7 @@ Pick one, in this order:
 
 - A page with no build step: `<link rel="stylesheet" href="https://poi.pseudoyu.com/poi.css">` (variables and
   components) or `/tokens.css` (variables only).
-- A project with npm: `npm install github:pseudoyu/poi-theme`, then `import "poi-theme/poi.css"`. With Tailwind
+- A project with npm: `npm install poi-theme`, then `import "poi-theme/poi.css"`. With Tailwind
   CSS 4, `@import "poi-theme/tailwind";` after `@import "tailwindcss";` gives `bg-poi-bg`, `text-poi-text`,
   `border-poi-edge` and the rest.
 - Anything else: `https://poi.pseudoyu.com/tokens/machine.json` and `/tokens/samaritan.json` (Design Tokens

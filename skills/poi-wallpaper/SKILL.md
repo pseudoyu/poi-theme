@@ -21,7 +21,7 @@ Draw one picture per screen when the sizes differ.
 ## 2. Draw it
 
 ```sh
-npx github:pseudoyu/poi-theme wallpaper --theme machine --width 3840 --height 2160 --host "My Mac" -o wallpaper.svg
+npx poi-theme wallpaper --theme machine --width 3840 --height 2160 --host "My Mac" -o wallpaper.svg
 ```
 
 Or fetch it: `https://poi.pseudoyu.com/wallpaper.svg?theme=machine&width=3840&height=2160&host=My%20Mac`.

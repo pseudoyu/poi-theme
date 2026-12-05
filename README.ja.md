@@ -14,18 +14,16 @@
 ## インストール
 
 ```sh
-npx github:pseudoyu/poi-theme install            # 見つかったツールを一覧し、1 つずつ確認してから入れます
-npx github:pseudoyu/poi-theme install ghostty    # ポートを 1 つだけ
-npx github:pseudoyu/poi-theme apply samaritan    # 入れたものすべてをもう一方のテーマに切り替え
-npx github:pseudoyu/poi-theme doctor             # 入れた内容とディスク上の状態を比較
-npx github:pseudoyu/poi-theme uninstall          # 元どおりに取り除く
+npx poi-theme install            # 見つかったツールを一覧し、1 つずつ確認してから入れます
+npx poi-theme install ghostty    # ポートを 1 つだけ
+npx poi-theme apply samaritan    # 入れたものすべてをもう一方のテーマに切り替え
+npx poi-theme doctor             # 入れた内容とディスク上の状態を比較
+npx poi-theme uninstall          # 元どおりに取り除く
 ```
 
 インストーラはファイルを置き、設定ファイルの 1 行または目印付きのブロックを書き換えるだけで、システムコマンドは実行しません。
 既存のファイルに触れる前に隣へ `.pre-poi` のコピーを残し、行った内容を `~/.local/state/poi/installed.json` に記録するので、
 `uninstall` で元の状態に戻ります。`--dry-run` は変更内容を表示するだけです。
-
-パッケージはまだ npm に公開していないため、コマンドはこのリポジトリから直接実行します。公開後は `npx poi-theme` になります。
 
 ## ポート
 
@@ -39,7 +37,7 @@ npx github:pseudoyu/poi-theme uninstall          # 元どおりに取り除く
 | Web | CSS 変数とコンポーネント、Tailwind プリセット |
 
 各ポートが書き出すファイルはすべて [`themes/`](themes) にあり、そのまま読んだりコピーしたりできます。
-id の一覧は `npx github:pseudoyu/poi-theme list` で確認できます。
+id の一覧は `npx poi-theme list` で確認できます。
 
 毎日使っているものか、生成して形式を確認しただけのものかは、各ポートのページに書いてあります。0.1 では
 Windows Terminal、VS Code、Rime Weasel、Neovim、fastfetch、起動画面、Telegram、Tailwind プリセットは生成して形式を確認しただけで、
@@ -81,7 +79,7 @@ node site/build.ts        # サイトを site/dist に書き出す
 pnpm dev                  # サイトと /mcp をローカルで動かす
 ```
 
-トークンやジェネレータを変更したら、`themes/` と `dist/` も一緒にコミットしてください。テストが両者を照合します。
+トークンやジェネレータを変更したら、`themes/` も一緒にコミットしてください。テストが照合します。`dist/` はリポジトリに入れず、公開時にバンドルします。
 新しいポートの書き方は [`skills/poi-port/SKILL.md`](skills/poi-port/SKILL.md) を参照してください。
 
 ## ライセンスと名前

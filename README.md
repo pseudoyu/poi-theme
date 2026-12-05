@@ -14,18 +14,16 @@
 ## 安装
 
 ```sh
-npx github:pseudoyu/poi-theme install            # 列出找到的工具，逐个问过再装
-npx github:pseudoyu/poi-theme install ghostty    # 只装某一个端
-npx github:pseudoyu/poi-theme apply samaritan    # 把已装的全部换成另一套
-npx github:pseudoyu/poi-theme doctor             # 对照装了什么和磁盘上是什么
-npx github:pseudoyu/poi-theme uninstall          # 原样取出
+npx poi-theme install            # 列出找到的工具，逐个问过再装
+npx poi-theme install ghostty    # 只装某一个端
+npx poi-theme apply samaritan    # 把已装的全部换成另一套
+npx poi-theme doctor             # 对照装了什么和磁盘上是什么
+npx poi-theme uninstall          # 原样取出
 ```
 
 安装器只放文件、改配置里的单行或带标记的一段，不执行任何系统命令。动你已有的文件之前先在旁边留一份
 `.pre-poi`，做过什么记在 `~/.local/state/poi/installed.json`，所以 `uninstall` 是原样还原。
 `--dry-run` 只说会改什么。
-
-包还没有发布到 npm，所以命令从这个仓库直接运行；发布之后是 `npx poi-theme`。
 
 ## 端
 
@@ -38,7 +36,7 @@ npx github:pseudoyu/poi-theme uninstall          # 原样取出
 | 应用 | Chrome、Telegram Desktop、Slack、Alma |
 | 网页 | CSS 变量和组件、Tailwind 预设 |
 
-每个端写出的文件都在 [`themes/`](themes)，可以直接看或者拷走。`npx github:pseudoyu/poi-theme list` 列出全部 id。
+每个端写出的文件都在 [`themes/`](themes)，可以直接看或者拷走。`npx poi-theme list` 列出全部 id。
 
 哪些是每天在用的、哪些只生成并检查过格式，每个端的页面上都写着。0.1 版里 Windows Terminal、VS Code、
 Rime Weasel、Neovim、fastfetch、开机画面、Telegram 和 Tailwind 预设只生成并检查过格式，还没有在真实的应用里看过；
@@ -79,7 +77,7 @@ node site/build.ts        # 站点写到 site/dist
 pnpm dev                  # 本地跑站点和 /mcp
 ```
 
-改了令牌或生成器之后，`themes/` 和 `dist/` 要一起提交，有测试会对照。写新的端看
+改了令牌或生成器之后，`themes/` 要一起提交，有测试会对照；`dist/` 不进仓库，发布时现打。写新的端看
 [`skills/poi-port/SKILL.md`](skills/poi-port/SKILL.md)。
 
 ## 许可和名字

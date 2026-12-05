@@ -1,5 +1,6 @@
 // The Worker behind poi.pseudoyu.com. Pages and plain files are static assets; this answers the three
 // things that are worked out per request: the MCP server, a wallpaper at a given size, and the previews.
+// It also sends the addresses English had under /en to the root, where English lives now.
 // It reads nothing about the caller and stores nothing.
 import { THEMES, type ThemeKey } from "../src/core/tokens.ts";
 import { handle, wallpaperSvg } from "../src/mcp/server.ts";
@@ -34,6 +35,7 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url), q = url.searchParams;
     if (url.pathname === "/mcp") return mcp(req);
+    if (/^\/en(\/|$)/.test(url.pathname)) return Response.redirect(url.origin + (url.pathname.slice(3).replace(/^\/+/, "/") || "/") + url.search, 301);
     const preview = /^\/preview\/(palette|terminal|ime)\.svg$/.exec(url.pathname);
     if (url.pathname === "/wallpaper.svg" || preview) {
       if (req.method !== "GET" && req.method !== "HEAD") return text("GET only\n", 405, { Allow: "GET, HEAD" });

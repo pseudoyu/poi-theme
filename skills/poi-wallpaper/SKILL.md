@@ -37,7 +37,7 @@ Or fetch it: `https://poi.pseudoyu.com/wallpaper.svg?theme=machine&width=3840&he
 - Windows: convert to PNG the same way, then Settings → Personalisation → Background.
 
 The words are set in Jost and IBM Plex Mono. Where those fonts are not installed, the picture falls back to
-the system's fonts; say so, and offer the fonts port (`https://poi.pseudoyu.com/en/ports/fonts.md`).
+the system's fonts; say so, and offer the fonts port (`https://poi.pseudoyu.com/ports/fonts.md`).
 
 Changing the desktop picture is the person's setting: show the picture or its path first, and set it only
 when they say so.

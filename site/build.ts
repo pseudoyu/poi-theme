@@ -10,7 +10,7 @@ import { DESIGN, NPX, REPO, SITE, VERSION } from "../src/design.ts";
 import { ROLES, THEMES, ansi, meta, surfaces, tokens, webVars, type ThemeKey } from "../src/core/tokens.ts";
 import { contrast } from "../src/core/color.ts";
 import { run } from "../src/ports/gens.ts";
-import { GROUPS, HOW, LANGS, OS_NAME, PORT, PORTS, SEEN, portName, say, type L, type Lang, type Port } from "../src/ports/manifest.ts";
+import { GROUPS, HOW, LANGS, OS_NAME, PORT, PORTS, ROOT_LANG, SEEN, langPath, portName, say, type L, type Lang, type Port } from "../src/ports/manifest.ts";
 import { changes, fill, portFiles } from "../src/install/plan.ts";
 import { installCommand, mainOs, portMarkdown } from "../src/ports/page.ts";
 import { TOOLS, wallpaperSvg } from "../src/mcp/server.ts";
@@ -23,7 +23,9 @@ export const LOOK_JS = `(function(){var d=document.documentElement,l=null;try{l=
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const T = (key: string, lang: Lang): string => { const v = S[key]; if (!v) throw new Error(`no text "${key}"`); return esc(say(v, lang)); };
-const href = (lang: Lang, p: string) => (lang === "zh" ? "" : "/" + lang) + p;
+const href = (lang: Lang, p: string) => langPath(lang) + p;
+/** The language switch: the one the site opens in first. */
+const SWITCH = [ROOT_LANG, ...LANGS.filter((l) => l !== ROOT_LANG)];
 const title = (th: ThemeKey) => meta(th).title;
 
 /** One element when both themes say the same, else one per theme: CSS shows the one for the look in use. */
@@ -60,7 +62,7 @@ function bar(lang: Lang, p: string, active: string): string {
   const home = href(lang, "/");
   const nav: [string, string, string][] = [["palette", "navPalette", home + "#palette"], ["ports", "navPorts", home + "#ports"], ["input", "navInput", home + "#input"], ["wallpaper", "navWallpaper", home + "#wallpaper"], ["agents", "navAgents", href(lang, "/agents")]];
   const navs = nav.map(([id, k, h]) => `<a class="nav${id === active ? " on" : ""}" href="${h}">${T(k, lang)}</a>`).join("");
-  const langs = LANGS.map((l) => `<a class="nav${l === lang ? " on" : ""}" href="${href(l, p)}" hreflang="${HTML_LANG[l]}" lang="${HTML_LANG[l]}"${l === lang ? ' aria-current="true"' : ""}>${LANG_NAME[l]}</a>`).join("");
+  const langs = SWITCH.map((l) => `<a class="nav${l === lang ? " on" : ""}" href="${href(l, p)}" hreflang="${HTML_LANG[l]}" lang="${HTML_LANG[l]}"${l === lang ? ' aria-current="true"' : ""}>${LANG_NAME[l]}</a>`).join("");
   const looks = ([["classic", "lookClassic"], ["screen", "lookScreen"], ["samaritan", "lookSamaritan"]] as const).map(([l, k]) => `<button type="button" data-look="${l}">${T(k, lang)}</button>`).join("");
   return `<header class="bar"><a class="brand" href="${home}"><i></i>POI</a><nav class="navs" aria-label="${T("menu", lang)}">${navs}</nav><span class="grow"></span>` +
     `<span class="cell wide"><b>${THEMES.length}</b> ${T("themes", lang)}</span><span class="cell wide"><b>${PORTS.length}</b> ${T("ports", lang)}</span>` +
@@ -449,7 +451,7 @@ ${DESIGN.replace(/^# POI design\n+/, "")}
 
 ## Ports
 
-${PORTS.map((p) => `- [${portName(p, "en")}](${SITE}/en/ports/${p.id}.md): ${fill(say(p.lead, "en"), "machine")}`).join("\n")}
+${PORTS.map((p) => `- [${portName(p, "en")}](${SITE}${langPath("en")}/ports/${p.id}.md): ${fill(say(p.lead, "en"), "machine")}`).join("\n")}
 `;
 }
 
@@ -459,7 +461,7 @@ export function build(out = path.join(HERE, "dist")): { pages: number; files: nu
   let pages = 0, files = 0;
   const write = (rel: string, data: string | Uint8Array) => { const to = path.join(out, rel); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, data); files++; };
   for (const lang of LANGS) {
-    const dir = lang === "zh" ? "" : lang + "/";
+    const dir = lang === ROOT_LANG ? "" : lang + "/";
     write(dir + "index.html", home(lang)); write(dir + "agents.html", agents(lang)); write(dir + "404.html", notFound(lang)); pages += 3;
     for (const p of PORTS) { write(`${dir}ports/${p.id}.html`, portPage(p, lang)); write(`${dir}ports/${p.id}.md`, portMarkdown(p.id, lang)); pages++; }
   }

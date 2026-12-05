@@ -39,5 +39,5 @@ npx github:pseudoyu/poi-theme files <id> -o <folder>    # only write a port's fi
 When `install` answers `Not installed`, it found something of its own name that it did not put there. Read
 the message, show it to the person, and do not delete their file to make room.
 
-A port's page, in plain text: `https://poi.pseudoyu.com/en/ports/<id>.md` (also `/ports/<id>.md` in Chinese
+A port's page, in plain text: `https://poi.pseudoyu.com/ports/<id>.md` (also `/zh/ports/<id>.md` in Chinese
 and `/ja/ports/<id>.md`). The whole list: `https://poi.pseudoyu.com/llms.txt`.

@@ -64,6 +64,16 @@ test("the three previews answer in both themes", async () => {
 
 test("everything else is left to the assets", async () => {
   asked = [];
-  for (const p of ["/", "/en/", "/ports/ghostty", "/preview/other.svg", "/mcp/", "/nope"]) assert.equal(await (await get(p)).text(), "asset", p);
-  assert.deepEqual(asked, ["/", "/en/", "/ports/ghostty", "/preview/other.svg", "/mcp/", "/nope"]);
+  for (const p of ["/", "/zh/", "/ports/ghostty", "/preview/other.svg", "/mcp/", "/nope", "/english", "/en.txt"]) assert.equal(await (await get(p)).text(), "asset", p);
+  assert.deepEqual(asked, ["/", "/zh/", "/ports/ghostty", "/preview/other.svg", "/mcp/", "/nope", "/english", "/en.txt"]);
+});
+
+test("the addresses English had under /en lead to the root, where it lives now", async () => {
+  asked = [];
+  for (const [from, to] of [["/en", "/"], ["/en/", "/"], ["/en/agents", "/agents"], ["/en/ports/ghostty.md", "/ports/ghostty.md"], ["/en/?a=1#x", "/?a=1"], ["/en//evil.example", "/evil.example"]]) {
+    const r = await get(from);
+    assert.equal(r.status, 301, from);
+    assert.equal(r.headers.get("location"), B + to, from);
+  }
+  assert.deepEqual(asked, []);
 });

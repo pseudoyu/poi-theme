@@ -8,7 +8,7 @@ themes share it:
 - **Machine**: black screens, beige windows, a navy terminal. Yellow marks the one thing in focus.
 - **Samaritan**: near-black, off-white text, flat one-pixel lines. Red is the only accent.
 
-The site, with every port's files and steps: <https://poi.pseudoyu.com/en/>
+The site, with every port's files and steps: <https://poi.pseudoyu.com>
 
 ![The palette of Machine](https://poi.pseudoyu.com/preview/palette.svg?theme=machine)
 

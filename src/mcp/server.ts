@@ -5,7 +5,7 @@ import { DESIGN, SITE, VERSION } from "../design.ts";
 import { THEMES, allColors, ansi, meta, surfaces, tokens, type ThemeKey } from "../core/tokens.ts";
 import { contrast, distance, normalizeHex } from "../core/color.ts";
 import { run } from "../ports/gens.ts";
-import { GROUPS, HOW, LANGS, OS_NAME, PORT, PORTS, portName, say, type Lang, type Os } from "../ports/manifest.ts";
+import { GROUPS, HOW, LANGS, OS_NAME, PORT, PORTS, langPath, portName, say, type Lang, type Os } from "../ports/manifest.ts";
 import { changes, fill, portFiles } from "../install/plan.ts";
 import { installCommand, mainOs, portMarkdown } from "../ports/page.ts";
 import { imeSvg, paletteSvg, terminalSvg } from "../preview/svg.ts";
@@ -77,7 +77,7 @@ function call(name: string, a: Record<string, any>): { text: string; svg?: strin
   if (name === "list_ports") {
     const l = langOf(a.lang);
     need(a.os === undefined || a.os in OS_NAME, "os must be macos, linux, windows or web");
-    return { text: JSON.stringify(PORTS.filter((p) => !a.os || p.os.includes(a.os)).map((p) => ({ id: p.id, name: portName(p, l), group: say(GROUPS.find(([g]) => g === p.group)![1], l), runs_on: p.os, install: say(HOW[p.how], l), unverified: !!p.unverified, page: `${SITE}${l === "zh" ? "" : "/" + l}/ports/${p.id}.md` })), null, 2) };
+    return { text: JSON.stringify(PORTS.filter((p) => !a.os || p.os.includes(a.os)).map((p) => ({ id: p.id, name: portName(p, l), group: say(GROUPS.find(([g]) => g === p.group)![1], l), runs_on: p.os, install: say(HOW[p.how], l), unverified: !!p.unverified, page: `${SITE}${langPath(l)}/ports/${p.id}.md` })), null, 2) };
   }
   if (name === "get_port") {
     const p = PORT[a.id]; need(p, `no port ${a.id}; list_ports has the ids`);

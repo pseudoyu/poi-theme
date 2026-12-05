@@ -6,6 +6,9 @@ import { PKG } from "../design.ts";
 
 export type Lang = "zh" | "en" | "ja";
 export const LANGS: Lang[] = ["zh", "en", "ja"];
+/** The language the site opens in, at its root; the other two live under /zh and /ja. */
+export const ROOT_LANG: Lang = "en";
+export const langPath = (lang: Lang): string => (lang === ROOT_LANG ? "" : "/" + lang);
 /** One text in the three languages: Chinese, English, Japanese. */
 export type L = [zh: string, en: string, ja: string];
 export const say = (l: L, lang: Lang): string => l[LANGS.indexOf(lang)].replace(/\b(npx|npm install) poi-theme\b/g, `$1 ${PKG}`);

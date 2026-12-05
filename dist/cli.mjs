@@ -9540,6 +9540,8 @@ function run(id, theme9, params = {}, naming = {}) {
 
 // src/ports/manifest.ts
 var LANGS = ["zh", "en", "ja"];
+var ROOT_LANG = "en";
+var langPath = (lang2) => lang2 === ROOT_LANG ? "" : "/" + lang2;
 var say = (l, lang2) => l[LANGS.indexOf(lang2)].replace(/\b(npx|npm install) poi-theme\b/g, `$1 ${PKG}`);
 var GROUPS = [
   ["terminal", ["\u7EC8\u7AEF\u548C\u547D\u4EE4\u884C", "Terminal and command line", "\u30BF\u30FC\u30DF\u30CA\u30EB\u3068\u30B3\u30DE\u30F3\u30C9\u30E9\u30A4\u30F3"]],
@@ -10637,7 +10639,7 @@ function call(name, a) {
   if (name === "list_ports") {
     const l = langOf(a.lang);
     need(a.os === void 0 || a.os in OS_NAME, "os must be macos, linux, windows or web");
-    return { text: JSON.stringify(PORTS.filter((p) => !a.os || p.os.includes(a.os)).map((p) => ({ id: p.id, name: portName(p, l), group: say(GROUPS.find(([g2]) => g2 === p.group)[1], l), runs_on: p.os, install: say(HOW[p.how], l), unverified: !!p.unverified, page: `${SITE}${l === "zh" ? "" : "/" + l}/ports/${p.id}.md` })), null, 2) };
+    return { text: JSON.stringify(PORTS.filter((p) => !a.os || p.os.includes(a.os)).map((p) => ({ id: p.id, name: portName(p, l), group: say(GROUPS.find(([g2]) => g2 === p.group)[1], l), runs_on: p.os, install: say(HOW[p.how], l), unverified: !!p.unverified, page: `${SITE}${langPath(l)}/ports/${p.id}.md` })), null, 2) };
   }
   if (name === "get_port") {
     const p = PORT2[a.id];

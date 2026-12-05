@@ -7,7 +7,7 @@
 - **Machine**：黑色的屏幕，米色的窗口，藏青的终端。黄色只标当前聚焦的那一样东西。
 - **Samaritan**：近黑，暖白的字，一像素的平直线条。红色是唯一的强调色。
 
-主页、每个端的文件和步骤：<https://poi.pseudoyu.com>
+主页、每个端的文件和步骤：<https://poi.pseudoyu.com/zh/>
 
 ![Machine 的色板](https://poi.pseudoyu.com/preview/palette.svg?theme=machine)
 

@@ -53,7 +53,8 @@ test("list_ports has every port, narrows by system, and gives a page in the lang
   const win = JSON.parse(text(call("list_ports", { os: "windows" })));
   assert.ok(win.length > 0 && win.length < all.length);
   assert.ok(win.every((p: any) => p.runs_on.includes("windows")));
-  assert.equal(JSON.parse(text(call("list_ports", { lang: "zh" })))[0].page, `${SITE}/ports/ghostty.md`);
+  assert.equal(all[0].page, `${SITE}/ports/ghostty.md`);
+  assert.equal(JSON.parse(text(call("list_ports", { lang: "zh" })))[0].page, `${SITE}/zh/ports/ghostty.md`);
   assert.equal(JSON.parse(text(call("list_ports", { lang: "ja" })))[0].page, `${SITE}/ja/ports/ghostty.md`);
 });
 

@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { build, contrastRows, LOOK_JS } from "../site/build.ts";
 import { S } from "../site/i18n.ts";
 import { allColors, ansi, THEMES } from "../src/core/tokens.ts";
-import { LANGS, PORTS } from "../src/ports/manifest.ts";
+import { LANGS, PORTS, ROOT_LANG, langPath } from "../src/ports/manifest.ts";
 import { NPX, REPO, SITE } from "../src/design.ts";
 import { BANNED } from "./banned.ts";
 
@@ -18,7 +18,7 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), "poi-site-"));
 const files: string[] = [];
 const read = (rel: string) => fs.readFileSync(path.join(out, rel), "utf8");
 const has = (rel: string) => fs.existsSync(path.join(out, rel)) && fs.statSync(path.join(out, rel)).isFile();
-const dirOf = (lang: string) => (lang === "zh" ? "" : lang + "/");
+const dirOf = (lang: string) => (lang === ROOT_LANG ? "" : lang + "/");
 const isText = (f: string) => /\.(html|md|txt|css|js|json|svg)$/.test(f) || f === "_headers";
 let pages: string[] = [];
 
@@ -44,7 +44,7 @@ test("every page exists in the three languages", () => {
   assert.equal(pages.length, LANGS.length * (3 + PORTS.length));
   const tag = { zh: "zh-Hans", en: "en", ja: "ja" };
   for (const f of pages) {
-    const lang = f.startsWith("en/") ? "en" : f.startsWith("ja/") ? "ja" : "zh";
+    const lang = LANGS.find((l) => f.startsWith(l + "/")) ?? ROOT_LANG;
     const html = read(f);
     assert.ok(html.startsWith(`<!doctype html>\n<html lang="${tag[lang]}"`), f);
     // a heading that differs by theme is written once per theme, and the stylesheet shows one of them
@@ -60,11 +60,25 @@ test("the three languages say different things, and each page links to itself in
     const h1 = (s: string) => /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(s)![1];
     if (!name.startsWith("ports/")) assert.equal(new Set([h1(zh), h1(en), h1(ja)]).size, 3, name);
     const p = "/" + name.replace(/index\.html$|\.html$/, "");
-    for (const html of [zh, en, ja]) for (const l of LANGS) assert.ok(html.includes(`href="${l === "zh" ? "" : "/" + l}${p}"`) || html.includes(`href="${l === "zh" ? "" : "/" + l}${p.replace(/\/$/, "")}"`), `${name} links to ${l}`);
+    for (const html of [zh, en, ja]) for (const l of LANGS) assert.ok(html.includes(`href="${langPath(l)}${p}"`) || html.includes(`href="${langPath(l)}${p.replace(/\/$/, "")}"`), `${name} links to ${l}`);
   }
-  assert.match(read("index.html"), /[一-鿿]{4}/);
+  assert.match(read("zh/index.html"), /[一-鿿]{4}/);
   assert.match(read("ja/index.html"), /[぀-ヿ]{3}/);
-  assert.doesNotMatch(read("en/index.html").replace(/<div class="ime[\s\S]*?<\/div><\/div>/g, "").replace(/lang="(zh-Hans|ja)"[^>]*>[^<]*/g, "").replace(/>(中文|日本語)</g, "><"), /[぀-ヿ一-鿿]/);
+  assert.doesNotMatch(read("index.html").replace(/<div class="ime[\s\S]*?<\/div><\/div>/g, "").replace(/lang="(zh-Hans|ja)"[^>]*>[^<]*/g, "").replace(/>(中文|日本語)</g, "><"), /[぀-ヿ一-鿿]/);
+});
+
+test("the site opens in English, with Chinese and Japanese one click away", () => {
+  assert.equal(ROOT_LANG, "en");
+  const home = read("index.html");
+  assert.ok(home.startsWith('<!doctype html>\n<html lang="en"'));
+  assert.ok(!has("en/index.html"), "English is at the root only");
+  // the switch names English first, then the other two, and marks the page's own language
+  assert.deepEqual([...home.matchAll(/<nav class="langs"[^>]*>([\s\S]*?)<\/nav>/g)].flatMap((m) => [...m[1].matchAll(/href="([^"]*)" hreflang="([^"]*)"/g)].map((a) => a.slice(1))), [["/", "en"], ["/zh/", "zh-Hans"], ["/ja/", "ja"]]);
+  assert.match(read("zh/index.html"), /<a class="nav on" href="\/zh\/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文<\/a>/);
+  assert.ok(home.includes(`<link rel="canonical" href="${SITE}/">`) && home.includes(`<link rel="alternate" hreflang="x-default" href="${SITE}/">`) && home.includes(`<link rel="alternate" hreflang="zh-Hans" href="${SITE}/zh/">`));
+  assert.ok(read("zh/ports/ghostty.html").includes(`<link rel="canonical" href="${SITE}/zh/ports/ghostty">`));
+  assert.ok(read("llms.txt").includes(`(${SITE}/ports/ghostty.md)`) && !read("llms.txt").includes(`${SITE}/en/`));
+  assert.ok(read("sitemap.txt").split("\n").includes(`${SITE}/zh/ports/ghostty`));
 });
 
 test("every link and file a page asks for is there", () => {

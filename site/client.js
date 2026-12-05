@@ -46,7 +46,7 @@
       var root = b.closest("section"), tab = b.getAttribute("data-tab");
       $$("[data-tab]", b.parentNode).forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
       $$("[data-pane]", root).forEach(function (x) { x.hidden = x.getAttribute("data-pane") !== tab; });
-      root.setAttribute("data-tab", tab);
+      root.setAttribute("data-shown", tab);
       return;
     }
     if ((b = t.closest("[data-os-filter]"))) {

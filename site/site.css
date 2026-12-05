@@ -39,6 +39,8 @@ html[data-look="classic"] .looks [data-look="classic"], html[data-look="screen"]
 .menu-items { position: absolute; right: 4px; top: 100%; z-index: 5; min-width: 208px; padding: 3px; display: grid; background: var(--color-face); border: 1px solid var(--edge-k); box-shadow: var(--raise), 3px 3px 0 var(--edge-k); }
 .bar .menu-items .nav { height: 44px; padding: 0 12px; color: var(--color-text); }
 .bar .menu-items .nav:hover, .bar .menu-items .nav.on { background: var(--color-sel); color: var(--color-on-sel); }
+/* the page you are on takes the accent; the language you are reading is only set heavier, so one thing is marked */
+.bar .menu-items .nav[hreflang].on:not(:hover) { background: none; color: var(--color-text); font-weight: 600; }
 .status { flex-wrap: wrap; }
 .status .cell.grow { overflow: hidden; }
 .status .egg { font: inherit; color: inherit; cursor: pointer; }
@@ -100,7 +102,7 @@ html[data-look="classic"] .looks [data-look="classic"], html[data-look="screen"]
 .stage .line { font: 400 15px/24px var(--font-body); color: var(--color-text); }
 .stage .line u { text-decoration-color: var(--color-text-muted); text-underline-offset: 4px; }
 .stage .ime { margin-top: 6px; }
-#input[data-tab="fcitx5"] .stage .ime, #input[data-tab="weasel"] .stage .ime { border-width: 1px; }
+#input[data-shown="fcitx5"] .stage .ime, #input[data-shown="weasel"] .stage .ime { border-width: 1px; }
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; counter-increment: s; }
 .steps li + li { margin-top: 18px; }

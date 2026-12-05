@@ -113,6 +113,12 @@ test("the policy allows exactly the one inline script, and pages load nothing fr
   }
 });
 
+test("only buttons are tabs", () => {
+  // the script takes a click inside anything that carries data-tab as a click on that tab
+  for (const f of pages) for (const m of read(f).matchAll(/<(\w+)[^>]* data-tab="/g)) assert.equal(m[1], "button", f);
+  assert.match(read("index.html"), /<button[^>]* data-tab="fcitx5"/);
+});
+
 test("every command shown runs from where the package is today", () => {
   let n = 0;
   for (const f of pages) for (const m of read(f).matchAll(/<span class="c">((?:npx|claude mcp add poi --) [^<]+)<\/span>/g)) {

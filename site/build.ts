@@ -211,7 +211,7 @@ function home(lang: Lang): string {
   <div class="tbl plist" id="plist">${portRows(lang)}</div>
 </section>
 
-<section class="sect" id="input" data-tab="squirrel">
+<section class="sect" id="input" data-shown="squirrel">
   <span class="lbl">${T("navInput", lang)}</span>
   <h2>${T("inputH", lang)}</h2>
   <p class="lead">${T("inputP", lang)}</p>

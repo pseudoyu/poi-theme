@@ -3,6 +3,22 @@
   "version": "0.1.0",
   "description": "POI: one token file per theme, written out for terminals, editors, the Rime candidate window, KDE and macOS, wallpapers and the web.",
   "license": "MIT",
+  "homepage": "https://poi.pseudoyu.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pseudoyu/poi-theme.git"
+  },
+  "bugs": "https://github.com/pseudoyu/poi-theme/issues",
+  "keywords": [
+    "theme",
+    "design-tokens",
+    "terminal",
+    "ghostty",
+    "neovim",
+    "rime",
+    "kde",
+    "mcp"
+  ],
   "type": "module",
   "bin": {
     "poi-theme": "dist/cli.mjs"
@@ -20,7 +36,9 @@
     "themes",
     "skills",
     "DESIGN.md",
-    "NOTICE"
+    "NOTICE",
+    "README.en.md",
+    "README.ja.md"
   ],
   "engines": {
     "node": ">=20"
